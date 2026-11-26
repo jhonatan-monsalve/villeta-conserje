@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
-import { DynamicReviewCount } from "@/components/ui/DynamicStats";
+import { DynamicReviewCount, DynamicRating } from "@/components/ui/DynamicStats";
 import { EmailOff } from "@/components/ui/EmailOff";
 
 export function Footer() {
@@ -106,7 +106,7 @@ export function Footer() {
                                 Superanfitrión Airbnb
                             </p>
                             <p className="text-[11px] text-zinc-600 leading-relaxed">
-                                <DynamicReviewCount /> Reservas atendidas con calificación perfecta.
+                                <DynamicReviewCount /> reseñas verificadas con <DynamicRating fractionDigits={2} />★ de promedio.
                             </p>
                         </a>
                     </div>

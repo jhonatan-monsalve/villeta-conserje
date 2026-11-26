@@ -8,7 +8,7 @@ export function AirbnbStatsBadge() {
         <div className="flex items-center gap-3 mt-8">
             <DynamicStars className="text-lg" />
             <span className="text-sm text-gray-400">
-                <DynamicRating /> estrellas · <DynamicReviewCount /> reseñas en Airbnb
+                <DynamicRating fractionDigits={2} /> estrellas · <DynamicReviewCount /> reseñas en Airbnb
             </span>
         </div>
     );

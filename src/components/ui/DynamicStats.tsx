@@ -40,7 +40,7 @@ export function DynamicRating({ fractionDigits = 1 }: { fractionDigits?: number 
 export function DynamicStars({ className = "text-lg" }: { className?: string }) {
     const { stats } = useGlobalAirbnbStats();
     return (
-        <div className="flex text-gold" role="img" aria-label={`Calificación: ${stats.rating.toFixed(1)} estrellas`}>
+        <div className="flex text-gold" role="img" aria-label={`Calificación: ${stats.rating.toFixed(2)} estrellas`}>
             {/* We could potentially render half stars here based on the rating, but for now we render 5 full stars as visually requested */}
             {[...Array(5)].map((_, i) => (
                 <HiStar key={i} className={className} />
