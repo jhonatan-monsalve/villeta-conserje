@@ -158,13 +158,16 @@ export default function RootLayout({
                         gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
                         try{var c=localStorage.getItem('cookie-consent');var g=c==='accepted'?'granted':(c==='rejected'?'denied':null);if(g){gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});}}catch(e){}
                         function loadGTM() {
-                            setTimeout(function() {
+                            var whenIdle = window.requestIdleCallback
+                                ? function(cb) { window.requestIdleCallback(cb, { timeout: 3000 }); }
+                                : function(cb) { setTimeout(cb, 1000); };
+                            whenIdle(function() {
                                 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                                 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                                 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
                                 })(window,document,'script','dataLayer','GTM-5HFRPSX4');
-                            }, 1000);
+                            });
                         }
                         if (document.readyState === 'complete') {
                             loadGTM();

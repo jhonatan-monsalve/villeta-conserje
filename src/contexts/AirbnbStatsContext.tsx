@@ -1,8 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { AirbnbStats, getAirbnbListingId } from '@/hooks/useAirbnbStats';
-import { supabase } from '@/lib/supabaseClient';
+import { AirbnbStats } from '@/hooks/useAirbnbStats';
+import { fetchAirbnbListings, getAirbnbListingId } from '@/lib/airbnbListings';
 import { SITE_CONFIG } from '@/lib/config/siteConfig';
 
 interface AirbnbStatsContextType {
@@ -36,37 +36,23 @@ function aggregate(listings: ListingValues[]): AirbnbStats {
 export function AirbnbStatsProvider({ children }: AirbnbStatsProviderProps) {
   const [stats, setStats] = useState<AirbnbStats>(() => aggregate(FALLBACK_LISTINGS));
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  const [error] = useState<Error | null>(null);
 
   useEffect(() => {
-    async function fetchAll() {
-      try {
-        const { data, error: sbError } = await supabase
-          .from('airbnb_listings')
-          .select('id, reviews_count, rating')
-          .in('id', FALLBACK_LISTINGS.map((l) => l.id));
-
-        if (sbError) throw sbError;
-
-        // Cada finca usa su fila de Supabase si es válida; si no, su respaldo de siteConfig
-        const merged = FALLBACK_LISTINGS.map((fallback) => {
-          const row = data?.find((r) => String(r.id) === fallback.id);
-          const reviews = Number(row?.reviews_count);
-          const rating = Number(row?.rating);
-          return row && Number.isFinite(reviews) && Number.isFinite(rating) && reviews > 0 && rating > 0
-            ? { id: fallback.id, reviews, rating }
-            : fallback;
-        });
-        setStats(aggregate(merged));
-      } catch (err) {
-        console.error('[AirbnbStatsProvider] Error obteniendo estadísticas de Airbnb:', err);
-        setError(err instanceof Error ? err : new Error(String(err)));
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchAll();
+    let active = true;
+    // Misma petición compartida con las tarjetas por finca (src/lib/airbnbListings.ts)
+    fetchAirbnbListings().then((listings) => {
+      if (!active) return;
+      // Cada finca usa su fila de Supabase si es válida; si no, su respaldo de siteConfig
+      const merged = FALLBACK_LISTINGS.map((fallback) => {
+        const row = listings.get(fallback.id);
+        return row ? { id: fallback.id, ...row } : fallback;
+      });
+      setStats(aggregate(merged));
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   return (

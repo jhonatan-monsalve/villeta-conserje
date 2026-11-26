@@ -1,6 +1,3 @@
-import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
-
 export interface ReviewItem {
   id: string;
   author: string;
@@ -41,48 +38,12 @@ const FALLBACK_REVIEWS: ReviewItem[] = [
   }
 ];
 
+/**
+ * Reseñas destacadas de la portada. La tabla airbnb_reviews no existe en Supabase,
+ * así que se usan directamente las reseñas reales de respaldo, sin petición de red.
+ * Se conserva el parámetro listingId para no cambiar la firma del hook.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function useAirbnbReviews(listingId: string = '1402264507691687773') {
-  const [reviews, setReviews] = useState<ReviewItem[]>(FALLBACK_REVIEWS);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchReviews() {
-      try {
-        setLoading(true);
-        const { data, error } = await supabase
-          .from('airbnb_reviews')
-          .select('*')
-          .eq('listing_id', listingId)
-          .order('created_at', { ascending: false })
-          .limit(6);
-
-        if (error) {
-          throw error;
-        }
-
-        if (data && data.length > 0) {
-          const mapped: ReviewItem[] = data.map((item) => ({
-            id: item.id,
-            author: item.author_name || 'Huésped de Airbnb',
-            location: item.author_location || 'Colombia',
-            rating: item.rating || 5,
-            quote: item.comment,
-            meta: item.date_text || 'Reseña verificada en Airbnb',
-            airbnbUrl: item.airbnb_url || 'https://www.airbnb.com.co/rooms/1402264507691687773'
-          }));
-          setReviews(mapped);
-        }
-      } catch (err) {
-        console.warn('[useAirbnbReviews] Caimos en el fallback de reseñas:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    if (listingId) {
-      fetchReviews();
-    }
-  }, [listingId]);
-
-  return { reviews, loading };
+  return { reviews: FALLBACK_REVIEWS, loading: false };
 }
