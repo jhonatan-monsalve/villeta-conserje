@@ -6,6 +6,11 @@ export interface AirbnbStats {
   rating: number;
 }
 
+/** Extrae el ID numérico de una URL de Airbnb (…/rooms/<id>?…). */
+export function getAirbnbListingId(airbnbUrl: string): string {
+  return airbnbUrl.split("/rooms/")[1]?.split("?")[0] || "";
+}
+
 /**
  * Hook personalizado para obtener estadísticas actualizadas de un listado de Airbnb desde Supabase.
  * En caso de estar cargando o haber un error, cae de forma segura en las estadísticas por defecto especificadas.
@@ -32,11 +37,11 @@ export function useAirbnbStats(listingId: string, fallbackStats: AirbnbStats) {
           throw sbError;
         }
 
-        if (data) {
-          setStats({
-            reviews: Math.max(data.reviews_count, fallbackStats.reviews),
-            rating: Math.max(Number(data.rating), fallbackStats.rating),
-          });
+        // Datos reales de Supabase tal cual; los valores fijos solo quedan como respaldo
+        const reviews = Number(data?.reviews_count);
+        const rating = Number(data?.rating);
+        if (data && Number.isFinite(reviews) && Number.isFinite(rating) && reviews > 0 && rating > 0) {
+          setStats({ reviews, rating });
         }
       } catch (err) {
         console.error(`[useAirbnbStats] Error obteniendo estadísticas de Airbnb (${listingId}):`, err);

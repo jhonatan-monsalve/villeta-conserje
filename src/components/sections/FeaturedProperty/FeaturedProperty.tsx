@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/buttons/Button";
 import { SITE_CONFIG } from "@/lib/config/siteConfig";
 import { HiStar, HiArrowRight, HiOutlineSparkles, HiChevronLeft, HiChevronRight, HiX, HiArrowsExpand } from "react-icons/hi";
 import { MdVerified } from "react-icons/md";
-import { DynamicReviewCount, DynamicRating } from "@/components/ui/DynamicStats";
+import { ListingStats } from "@/components/ui/DynamicStats";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
@@ -330,7 +330,13 @@ export function FeaturedProperty() {
                                                 {[...Array(5)].map((_, i) => <HiStar key={i} size={14} className="fill-current" />)}
                                             </div>
                                             <p className="text-[10px] font-black text-text-main dark:text-gray-300">
-                                                {idx === 0 ? <><DynamicReviewCount /> RESEÑAS <DynamicRating />★</> : '5.0★ (Superhost)'}
+                                                <ListingStats
+                                                    airbnbUrl={prop.airbnbUrl}
+                                                    fallbackReviews={prop.defaultReviewsCount}
+                                                    fallbackRating={prop.defaultRating}
+                                                >
+                                                    {({ reviews, rating }) => <>{reviews} {reviews === 1 ? "RESEÑA" : "RESEÑAS"} {rating}★{idx !== 0 && " (Superhost)"}</>}
+                                                </ListingStats>
                                             </p>
                                         </div>
                                     </div>

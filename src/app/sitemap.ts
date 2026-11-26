@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Blog posts
     const blogPosts = getSortedPostsData().map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.date),
+        lastModified: new Date(post.updated || post.date),
         changeFrequency: 'weekly' as const,
         priority: 0.6,
     }))

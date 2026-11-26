@@ -204,26 +204,17 @@ async function getSitemaps(searchconsole, siteUrl) {
 }
 
 // ─── Análisis ───────────────────────────────────────────────
-function analyzeOverview(rows) {
-  let totalClicks = 0;
-  let totalImpressions = 0;
-  let totalCTR = 0;
-  let totalPosition = 0;
-  let count = rows.length;
-
-  rows.forEach((row) => {
-    totalClicks += row.clicks;
-    totalImpressions += row.impressions;
-    totalCTR += row.ctr;
-    totalPosition += row.position;
-  });
+// Los totales salen de una consulta sin dimensiones (incluye el tráfico de
+// consultas anonimizadas); las filas por consulta solo aportan el conteo.
+function analyzeOverview(rows, totalsRow) {
+  const totals = totalsRow || { clicks: 0, impressions: 0, ctr: 0, position: 0 };
 
   return {
-    totalClicks,
-    totalImpressions,
-    avgCTR: count > 0 ? totalCTR / count : 0,
-    avgPosition: count > 0 ? totalPosition / count : 0,
-    totalQueries: count,
+    totalClicks: totals.clicks,
+    totalImpressions: totals.impressions,
+    avgCTR: totals.ctr,
+    avgPosition: totals.position,
+    totalQueries: rows.length,
   };
 }
 
@@ -437,7 +428,8 @@ async function main() {
     // 1. Resumen general (siempre se muestra)
     console.log(`  ${c('dim', 'Obteniendo datos de consultas...')}`);
     const queryRows = await querySearchAnalytics(searchconsole, siteUrl, ['query'], 1000);
-    const overview = analyzeOverview(queryRows);
+    const [totalsRow] = await querySearchAnalytics(searchconsole, siteUrl, [], 1);
+    const overview = analyzeOverview(queryRows, totalsRow);
     printOverview(overview);
     exportData.overview = overview;
 

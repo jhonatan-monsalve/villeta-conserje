@@ -11,6 +11,8 @@ export interface BlogPost {
     seoTitle?: string;
     excerpt: string;
     date: string;
+    /** Fecha de la última actualización real (opcional; la usa el sitemap como lastmod). */
+    updated?: string;
     image: string;
     /** Parte de la imagen que se conserva al recortarla en tarjetas (CSS object-position). */
     imagePosition?: string;

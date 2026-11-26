@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface ScrollRevealProps {
@@ -16,12 +16,19 @@ export function ScrollReveal({
     delay = 0.2,
     direction = "up"
 }: ScrollRevealProps) {
+    const shouldReduceMotion = useReducedMotion();
+
     const directions = {
         up: { y: 30, x: 0 },
         down: { y: -30, x: 0 },
         left: { x: 30, y: 0 },
         right: { x: -30, y: 0 },
     };
+
+    // Si el usuario prefiere reducir el movimiento, renderiza los hijos directamente sin animación
+    if (shouldReduceMotion) {
+        return <div style={{ width }}>{children}</div>;
+    }
 
     return (
         <motion.div

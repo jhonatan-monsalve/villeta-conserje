@@ -1,16 +1,31 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { SITE_CONFIG } from "@/lib/config/siteConfig";
 import { FaWhatsapp } from "react-icons/fa";
 
 export function FloatingWhatsApp() {
+    // En escritorio preferimos nueva pestaña (_blank); en dispositivos móviles (iOS/Android),
+    // abrir en la misma (_self) activa el Universal Link directo a la app sin dejar pestañas vacías en Safari.
+    const [target, setTarget] = useState<"_blank" | "_self">("_blank");
+
+    useEffect(() => {
+        if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+            setTarget("_self");
+        }
+    }, []);
+
     return (
         <>
             <a
                 href={SITE_CONFIG.links.whatsapp_general}
-                target="_blank"
+                target={target}
                 rel="noopener noreferrer"
-                className="fixed bottom-6 right-6 z-[60] flex items-center group"
+                className="fixed z-[60] flex items-center group touch-manipulation"
+                style={{
+                    bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
+                    right: "calc(1.5rem + env(safe-area-inset-right, 0px))",
+                }}
                 aria-label="Contactar por WhatsApp"
                 data-track-location="boton-flotante"
             >

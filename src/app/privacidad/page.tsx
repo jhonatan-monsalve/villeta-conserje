@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { SITE_CONFIG } from "@/lib/config/siteConfig";
+import { EmailOff } from "@/components/ui/EmailOff";
 
 import { Metadata } from "next";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
     return (
-        <main className="min-h-screen bg-background text-zinc-800">
+        <div className="min-h-screen bg-background text-zinc-800">
             <div className="py-20 lg:py-32">
                 <Container>
                     <div className="max-w-3xl mx-auto bg-white dark:bg-zinc-900 p-8 sm:p-12 rounded-2xl shadow-sm border border-border dark:border-white/5">
@@ -33,7 +34,7 @@ export default function PrivacyPolicy() {
                             <section>
                                 <h2 className="text-xl font-bold text-text-main dark:text-white mb-3">1. Responsable del Tratamiento</h2>
                                 <p>
-                                    El responsable del tratamiento de sus datos es {SITE_CONFIG.name}, con domicilio en Villeta, Cundinamarca, Colombia. Puede contactarnos a través de nuestro correo electrónico: <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary underline">{SITE_CONFIG.email}</a>.
+                                    El responsable del tratamiento de sus datos es {SITE_CONFIG.name}, con domicilio en Villeta, Cundinamarca, Colombia. Puede contactarnos a través de nuestro correo electrónico: <EmailOff><a href={`mailto:${SITE_CONFIG.email}`} className="text-primary underline">{SITE_CONFIG.email}</a></EmailOff>.
                                 </p>
                             </section>
 
@@ -91,6 +92,6 @@ export default function PrivacyPolicy() {
                     </div>
                 </Container>
             </div>
-        </main>
+        </div>
     );
 }

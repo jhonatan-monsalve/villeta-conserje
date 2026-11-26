@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function NewPostPage() {
     return (
-        <main className="min-h-screen bg-gray-50 py-12">
+        <div className="min-h-screen bg-gray-50 py-12">
             <div className="container mx-auto px-4">
                 <div className="mb-8 text-center">
                     <h1 className="text-3xl font-bold text-gray-800 font-primary">Panel de Administración de Blog</h1>
@@ -16,6 +16,6 @@ export default function NewPostPage() {
                 </div>
                 <BlogEditor />
             </div>
-        </main>
+        </div>
     );
 }

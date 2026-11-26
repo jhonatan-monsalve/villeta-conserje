@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = getMetaDescription(property.description);
 
     return {
-        title: `${property.name}: ${property.tagline}`,
+        title: property.seoTitle || `${property.name}: ${property.tagline}`,
         description,
         alternates: {
             canonical: path,

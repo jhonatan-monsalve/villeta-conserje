@@ -15,3 +15,24 @@ export function trackEvent(event: string, params: EventParams = {}) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event, page_path: window.location.pathname, ...params });
 }
+
+/**
+ * Actualiza Google Consent Mode v2 según la elección del banner de cookies.
+ * GTM solo reconoce los comandos de consentimiento si se envía un objeto `arguments` real.
+ */
+function gtag(..._args: unknown[]) {
+    window.dataLayer = window.dataLayer || [];
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments as unknown as Record<string, unknown>);
+}
+
+export function updateConsent(granted: boolean) {
+    if (typeof window === "undefined") return;
+    const value = granted ? "granted" : "denied";
+    gtag("consent", "update", {
+        ad_storage: value,
+        ad_user_data: value,
+        ad_personalization: value,
+        analytics_storage: value,
+    });
+}

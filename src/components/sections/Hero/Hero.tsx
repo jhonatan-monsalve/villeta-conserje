@@ -4,14 +4,16 @@ import ExportedImage from "next-image-export-optimizer";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/buttons/Button";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 
 export function Hero() {
+    const shouldReduceMotion = useReducedMotion();
     const { scrollY } = useScroll();
 
     // Transformaciones optimizadas por GPU sin causar re-renders de React
-    const scale = useTransform(scrollY, [0, 1000], [1, 1.25]);
-    const translateY = useTransform(scrollY, [0, 1000], [0, 400]);
+    // Respeta prefers-reduced-motion: si el usuario prefiere menos movimiento, se elimina el parallax
+    const scale = useTransform(scrollY, [0, 1000], shouldReduceMotion ? [1, 1] : [1, 1.25]);
+    const translateY = useTransform(scrollY, [0, 1000], shouldReduceMotion ? [0, 0] : [0, 400]);
 
     return (
         <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-16 sm:pt-36 sm:pb-24 flex items-center overflow-hidden bg-stone-900">

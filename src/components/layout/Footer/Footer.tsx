@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HiOutlineLocationMarker } from "react-icons/hi";
 import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 import { DynamicReviewCount } from "@/components/ui/DynamicStats";
+import { EmailOff } from "@/components/ui/EmailOff";
 
 export function Footer() {
     return (
@@ -56,14 +57,16 @@ export function Footer() {
                                 <FaWhatsapp className="text-xl text-gold group-hover:scale-110 transition-transform" />
                                 <span className="font-medium">+(57) {SITE_CONFIG.whatsapp}</span>
                             </a>
-                            <a
-                                href={SITE_CONFIG.contact.support.emailLink}
-                                className="flex items-center gap-3 hover:text-primary transition-all group text-sm"
-                                title="Enviar un correo electrónico"
-                            >
-                                <FaEnvelope className="text-gold group-hover:scale-110 transition-transform" size={18} />
-                                <span className="font-medium break-all">{SITE_CONFIG.contact.support.email}</span>
-                            </a>
+                            <EmailOff>
+                                <a
+                                    href={SITE_CONFIG.contact.support.emailLink}
+                                    className="flex items-center gap-3 hover:text-primary transition-all group text-sm"
+                                    title="Enviar un correo electrónico"
+                                >
+                                    <FaEnvelope className="text-gold group-hover:scale-110 transition-transform" size={18} />
+                                    <span className="font-medium break-all">{SITE_CONFIG.contact.support.email}</span>
+                                </a>
+                            </EmailOff>
                             <div className="flex items-start gap-3 opacity-75 text-sm">
                                 <HiOutlineLocationMarker className="text-xl text-gold mt-0.5 flex-shrink-0" />
                                 <span className="font-medium">Villeta, Cundinamarca</span>

@@ -8,6 +8,7 @@ import { HiStar, HiArrowRight, HiOutlineShieldCheck, HiOutlineLocationMarker, Hi
 import { MdVerified } from "react-icons/md";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { ListingStats } from "@/components/ui/DynamicStats";
 
 interface Property {
     id: string;
@@ -95,7 +96,15 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                                     <HiStar key={i} className="fill-current text-lg" />
                                 ))}
                             </div>
-                            <p className="text-xs font-bold text-text-sub dark:text-gray-400 mt-1">Calificación 5.0 Estrellas</p>
+                            <p className="text-xs font-bold text-text-sub dark:text-gray-400 mt-1">
+                                <ListingStats
+                                    airbnbUrl={property.airbnbUrl}
+                                    fallbackReviews={property.defaultReviewsCount}
+                                    fallbackRating={property.defaultRating}
+                                >
+                                    {({ rating }) => <>Calificación {rating} Estrellas</>}
+                                </ListingStats>
+                            </p>
                         </div>
                         <div className="h-10 w-px bg-gray-200 dark:bg-zinc-800" />
                         <div className="text-left">

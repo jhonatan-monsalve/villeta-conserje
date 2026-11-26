@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/buttons/Button";
 import { motion, AnimatePresence } from "framer-motion";
+import { updateConsent } from "@/lib/analytics";
 
 export function CookieConsent() {
     const [isVisible, setIsVisible] = useState(false);
@@ -21,6 +22,13 @@ export function CookieConsent() {
 
     const handleAccept = () => {
         localStorage.setItem("cookie-consent", "accepted");
+        updateConsent(true);
+        setIsVisible(false);
+    };
+
+    const handleReject = () => {
+        localStorage.setItem("cookie-consent", "rejected");
+        updateConsent(false);
         setIsVisible(false);
     };
 
@@ -32,7 +40,8 @@ export function CookieConsent() {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className="fixed bottom-6 left-0 right-0 z-[60] px-4 pointer-events-none"
+                    className="fixed left-0 right-0 z-[70] px-4 pointer-events-none"
+                    style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}
                 >
                     <div className="max-w-4xl mx-auto pointer-events-auto">
                         <div className="bg-white/80 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -41,8 +50,8 @@ export function CookieConsent() {
                                     Valoramos tu privacidad
                                 </h3>
                                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                                    Utilizamos cookies para mejorar tu experiencia y analizar el tráfico de nuestro sitio.
-                                    Al continuar navegando, aceptas nuestra{" "}
+                                    Utilizamos cookies para analizar el tráfico y mejorar tu experiencia.
+                                    Puedes aceptarlas o rechazarlas; más información en nuestra{" "}
                                     <Link href="/privacidad" className="text-primary hover:underline font-medium">
                                         política de privacidad
                                     </Link>.
@@ -52,10 +61,10 @@ export function CookieConsent() {
                                 <Button
                                     variant="ghost"
                                     size="sm"
-                                    onClick={handleAccept}
+                                    onClick={handleReject}
                                     className="text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
                                 >
-                                    Cerrar
+                                    Rechazar
                                 </Button>
                                 <Button
                                     variant="primary"

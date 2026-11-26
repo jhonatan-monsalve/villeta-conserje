@@ -33,7 +33,7 @@ export default function BlogPage() {
     const posts = getSortedPostsData();
 
     return (
-        <main className="min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             <div className="py-20 lg:py-32">
                 <Container>
                     <div className="text-center max-w-3xl mx-auto mb-16">
@@ -89,6 +89,6 @@ export default function BlogPage() {
                     </div>
                 </Container>
             </div>
-        </main>
+        </div>
     );
 }

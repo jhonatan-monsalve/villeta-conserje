@@ -48,3 +48,4 @@ _legacy/
 # Google Search Console
 gsc-credentials.json
 gsc-report-*.json
+ga4-data.json

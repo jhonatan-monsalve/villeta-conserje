@@ -118,13 +118,15 @@ export default function RootLayout({
                 <link rel="dns-prefetch" href="https://www.google-analytics.com" />
                 <meta name="msvalidate.01" content="5DB77B5F50340A1EF50C3598226E9E94" />
 
-                {/* Favicons explícitos para Google Search y navegadores */}
-                <link rel="icon" href="/favicon.ico" sizes="48x48" />
-                <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-                <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-                <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
             </head>
             <body className="font-sans antialiased bg-background text-foreground">
+                {/* Skip link — WCAG 2.4.1 Bypass Blocks: permite a usuarios de teclado saltar la navegación */}
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-gold"
+                >
+                    Saltar al contenido principal
+                </a>
                 {/* Google Tag Manager (noscript) */}
                 <noscript>
                     <iframe
@@ -140,12 +142,22 @@ export default function RootLayout({
                   Google Tag Manager: Optimizado para no bloquear el renderizado inicial.
                   Se carga después de la interacción del usuario para mejorar LCP y FCP.
                 */}
+                {/*
+                  Google Consent Mode v2: en Europa (EEE, Reino Unido y Suiza) las cookies quedan
+                  denegadas hasta que el usuario acepte; en el resto de regiones se conceden.
+                  Siempre respeta la elección guardada en localStorage ("cookie-consent").
+                */}
                 <Script
                     id="gtm-script"
                     strategy="afterInteractive"
                     dangerouslySetInnerHTML={{
                         __html: `
-                        window.addEventListener('load', function() {
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+                        gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+                        try{var c=localStorage.getItem('cookie-consent');var g=c==='accepted'?'granted':(c==='rejected'?'denied':null);if(g){gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});}}catch(e){}
+                        function loadGTM() {
                             setTimeout(function() {
                                 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -153,7 +165,12 @@ export default function RootLayout({
                                 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
                                 })(window,document,'script','dataLayer','GTM-5HFRPSX4');
                             }, 1000);
-                        });
+                        }
+                        if (document.readyState === 'complete') {
+                            loadGTM();
+                        } else {
+                            window.addEventListener('load', loadGTM);
+                        }
                         `,
                     }}
                 />
@@ -190,7 +207,7 @@ export default function RootLayout({
                             "openingHoursSpecification": [
                                 {
                                     "@type": "OpeningHoursSpecification",
-                                    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+                                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                                     "opens": "08:00",
                                     "closes": "20:00"
                                 }
@@ -228,7 +245,9 @@ export default function RootLayout({
 
                 <AirbnbStatsProvider>
                     <Header />
-                    {children}
+                    <main id="main-content" tabIndex={-1} className="outline-none">
+                        {children}
+                    </main>
                     <Footer />
                     <FloatingWhatsApp />
                     <CookieConsent />

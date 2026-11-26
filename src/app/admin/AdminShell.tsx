@@ -43,9 +43,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 userName={userData.userName}
                 propertyName={userData.propertyName}
             />
-            <main className="flex-1 overflow-auto pt-14 lg:pt-0">
+            <div className="flex-1 overflow-auto pt-14 lg:pt-0">
                 {children}
-            </main>
+            </div>
         </div>
     );
 }

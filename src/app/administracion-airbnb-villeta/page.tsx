@@ -115,7 +115,7 @@ const serviceSchema = {
 
 export default function AdministracionAirbnbVilletaPage() {
     return (
-        <main className="min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             {/* Schema Markup */}
             <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
             <script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
@@ -425,6 +425,6 @@ export default function AdministracionAirbnbVilletaPage() {
             <div id="contacto">
                 <ContactForm />
             </div>
-        </main>
+        </div>
     );
 }

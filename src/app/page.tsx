@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
     return (
-        <main className="min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             <Hero />
 
             <ScrollReveal delay={0.1}>
@@ -90,6 +90,6 @@ export default function Home() {
             <ScrollReveal>
                 <ContactForm />
             </ScrollReveal>
-        </main>
+        </div>
     );
 }

@@ -156,8 +156,19 @@ export function ContactForm() {
     const handleWhatsAppRedirect = () => {
         const targetData = submittedData || formData;
         const url = generateWhatsAppUrl(targetData);
+        trackEvent("whatsapp_click", {
+            link_location: modalMode === "whatsapp" ? "modal-fallback" : "modal-exito",
+            link_text: modalMode === "whatsapp" ? "Enviar Solicitud por WhatsApp" : "Hablar por WhatsApp Ahora",
+        });
         if (typeof window !== "undefined") {
-            window.open(url, "_blank");
+            // En iOS y dispositivos móviles, window.location.href activa directamente el Universal Link
+            // de WhatsApp sin abrir pestañas en blanco huérfanas ni activar el bloqueador de popups de Safari.
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = url;
+            } else {
+                window.open(url, "_blank", "noopener,noreferrer");
+            }
         }
     };
 

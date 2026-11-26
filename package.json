@@ -10,7 +10,8 @@
     "gsc:analyze": "node scripts/gsc-analyze.js --all",
     "gsc:queries": "node scripts/gsc-analyze.js --queries",
     "gsc:pages": "node scripts/gsc-analyze.js --pages",
-    "gsc:export": "node scripts/gsc-analyze.js --all --export"
+    "gsc:export": "node scripts/gsc-analyze.js --all --export",
+    "ga4:report": "node scripts/ga4-report.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.3.3",

@@ -4,6 +4,7 @@ title: "Requisitos Legales para Alquilar tu Finca en Airbnb en Villeta: RNT, TRA
 seoTitle: "Requisitos para Alquilar tu Finca en Airbnb (RNT)"
 excerpt: "Qué exige la ley colombiana para alquilar una finca en Airbnb: Registro Nacional de Turismo (RNT), Tarjeta de Registro de Alojamiento, reporte SIRE a Migración Colombia, contribución a FONTUR y propiedad horizontal. Con fuentes oficiales."
 date: "2026-10-12"
+updated: "2026-11-10"
 image: "images/blog/blog-requisitos-legales-rnt.jpg"
 imagePosition: "left center"
 author: "Equipo Villeta Conserje"
@@ -37,6 +38,18 @@ category: "Legal"
   <li><strong>Sanciones:</strong> prestar servicios turísticos sin RNT es una infracción que sanciona la Superintendencia de Industria y Comercio (Ley 2068 de 2020, artículos 26 a 29).</li>
 </ul>
 
+<div style="background-color: #F1F6F4; border-left: 4px solid #225243; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 2rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.04);" data-track-location="blog-rnt-inline">
+  <p style="margin: 0 0 0.5rem; font-weight: 700; color: #10221a; font-size: 1.05rem;">
+    💡 ¿No tienes tiempo para hacer el trámite del RNT o renovarlo?
+  </p>
+  <p style="margin: 0 0 1rem; color: #3a3a3a; font-size: 0.95rem; line-height: 1.6;">
+    En <strong>Villeta Conserje</strong> nos encargamos de todo el papeleo ante Confecámaras y vinculamos tu número a tu anuncio de Airbnb para que operes con 100% de tranquilidad legal.
+  </p>
+  <a href="https://wa.me/573204325845?text=Hola%20Yenifer%20%F0%9F%91%8B%2C%20le%C3%AD%20el%20art%C3%ADculo%20sobre%20el%20RNT%20en%20el%20blog.%20Quisiera%20asesor%C3%ADa%20para%20tramitar%20o%20poner%20al%20d%C3%ADa%20el%20RNT%20de%20mi%20finca%20en%20Villeta." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; background-color: #25D366; color: #ffffff; padding: 0.75rem 1.35rem; border-radius: 9999px; font-weight: 700; font-size: 0.9rem; text-decoration: none; box-shadow: 0 4px 12px rgba(37,211,102,0.25);">
+    <span>💬 Consultar por WhatsApp con un Asesor</span>
+  </a>
+</div>
+
 <h3 style="font-size:1.5rem; font-weight:800; color:#10221a; margin:2rem 0 0.75rem;">2. Tarjeta de Registro de Alojamiento (TRA)</h3>
 <p style="color:#3a3a3a; margin-bottom:1.5rem;">
   Cada huésped, nacional o extranjero, debe quedar registrado en la TRA, el sistema del MinCIT que reemplazó a la antigua tarjeta de registro hotelero. Lo exige el artículo 22 de la Ley 2068 de 2020, y la tarjeta sirve además como <strong>prueba del contrato de hospedaje</strong>. Para usarla se necesita el RNT activo y acceso al correo registrado en él (<a href="https://www.mincit.gov.co/prensa/noticias/turismo/implementacion-tarjeta-de-registro-de-alojamiento" target="_blank" rel="noopener noreferrer">MinCIT</a>).
@@ -67,7 +80,7 @@ category: "Legal"
   El MinCIT publicó en diciembre de 2025 un <a href="https://www.mincit.gov.co/normatividad/proyectos-de-normatividad/proyectos-de-decreto-2025/02-12-2025-pd-registro-nacional-de-turismo-rnt.aspx" target="_blank" rel="noopener noreferrer">proyecto de decreto</a> que endurecería el registro: verificación previa de los documentos, revisiones periódicas de las plataformas y la obligación de aportar el reglamento de propiedad horizontal o la autorización del propietario cuando quien alquila es arrendatario. A la fecha de este artículo sigue siendo un <strong>proyecto</strong>, no una norma vigente. Si se expide, actualizaremos esta guía.
 </p>
 
-<div style="background:linear-gradient(135deg,#10221a 0%,#2C5F4F 100%); border-radius:16px; padding:2.5rem 2rem; margin:2.5rem 0; color:#F8F6F3;">
+<div style="background:linear-gradient(135deg,#10221a 0%,#2C5F4F 100%); border-radius:16px; padding:2.5rem 2rem; margin:2.5rem 0; color:#F8F6F3;" data-track-location="blog-rnt-box">
   <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#C9A961; margin-bottom:0.75rem; font-weight:700;">Nosotros nos encargamos</p>
   <h2 style="font-size:1.6rem; font-weight:700; color:#F8F6F3; margin-bottom:1.25rem; line-height:1.3;">
     Villeta Conserje hace los trámites por ti
@@ -82,8 +95,18 @@ category: "Legal"
     <li>La liquidación de la contribución a <strong>FONTUR</strong>.</li>
     <li>La publicación del número de RNT en tu anuncio de Airbnb.</li>
   </ul>
-  <p style="color:#F8F6F3; margin:0;">
-    Conoce nuestro <a href="/administracion-airbnb-villeta" style="color:#C9A961; font-weight:600;">servicio de administración de Airbnb en Villeta</a> o <a href="/valoracion" style="color:#C9A961; font-weight:600;">solicita una valoración gratuita</a> de tu finca.
+  
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.75rem; margin-bottom: 1.25rem;">
+    <a href="https://wa.me/573204325845?text=Hola%20Yenifer%20%F0%9F%91%8B%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20requisitos%20legales%20en%20el%20blog.%20Tengo%20una%20finca%20en%20Villeta%20y%20quiero%20que%20me%20ayuden%20con%20los%20tr%C3%A1mites%20y%20la%20administraci%C3%B3n%20en%20Airbnb." target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.6rem; background-color: #25D366; color: #ffffff; padding: 0.85rem 1.6rem; border-radius: 9999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 14px rgba(37,211,102,0.35);">
+      <span>💬 Hablar por WhatsApp con Yenifer</span>
+    </a>
+    <a href="/valoracion" style="display: inline-flex; align-items: center; gap: 0.5rem; background-color: transparent; border: 1px solid #C9A961; color: #C9A961; padding: 0.85rem 1.4rem; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; text-decoration: none;">
+      <span>Solicitar Valoración Gratuita &rarr;</span>
+    </a>
+  </div>
+
+  <p style="color:#c5d1cb; font-size: 0.85rem; margin:0;">
+    O conoce los detalles de nuestro <a href="/administracion-airbnb-villeta" style="color:#C9A961; font-weight:600; text-decoration: underline;">servicio de administración de Airbnb en Villeta</a>.
   </p>
 </div>
 

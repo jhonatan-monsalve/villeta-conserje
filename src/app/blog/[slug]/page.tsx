@@ -2,6 +2,7 @@ import ExportedImage from "next-image-export-optimizer";
 import { Container } from "@/components/layout/Container";
 import { notFound } from "next/navigation";
 import { HiClock, HiCalendar, HiUser, HiArrowLeft } from "react-icons/hi";
+import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import { Button } from "@/components/ui/buttons/Button";
 import { Metadata } from "next";
@@ -107,7 +108,7 @@ export default async function BlogPostDetail({ params }: Props) {
     ].slice(0, 3);
 
     return (
-        <main className="min-h-screen bg-background text-black dark:text-white">
+        <div className="min-h-screen bg-background text-black dark:text-white">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -179,11 +180,23 @@ export default async function BlogPostDetail({ params }: Props) {
                                 Conozca nuestro{" "}
                                 <Link href="/administracion-airbnb-villeta" className="text-primary font-semibold underline underline-offset-4">servicio de administración de Airbnb en Villeta</Link>.
                             </p>
-                            <Link href="/#valoracion">
-                                <Button variant="primary" size="lg" className="px-10">
-                                    Solicitar Mi Valoración Gratuita
-                                </Button>
-                            </Link>
+                            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                                <Link href="/#valoracion" className="w-full sm:w-auto">
+                                    <Button variant="primary" size="lg" className="w-full sm:w-auto px-8">
+                                        Solicitar Mi Valoración Gratuita
+                                    </Button>
+                                </Link>
+                                <a
+                                    href={`https://wa.me/57${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(`Hola Yenifer 👋, estaba leyendo el artículo "${post.title}" en el blog y me gustaría recibir asesoría para mi finca en Villeta.`)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-track-location="blog-cta-bottom"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 touch-manipulation"
+                                >
+                                    <FaWhatsapp className="text-xl" />
+                                    <span>Escribir por WhatsApp</span>
+                                </a>
+                            </div>
                         </div>
 
                         {related.length > 0 && (
@@ -209,6 +222,6 @@ export default async function BlogPostDetail({ params }: Props) {
                     </div>
                 </Container>
             </article>
-        </main>
+        </div>
     );
 }
