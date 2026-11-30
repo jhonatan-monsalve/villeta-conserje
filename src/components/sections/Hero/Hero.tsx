@@ -1,34 +1,39 @@
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/buttons/Button";
 import Link from "next/link";
-import { HeroPicture, HeroPhoto } from "./HeroPicture";
+import { HeroPicture } from "./HeroPicture";
+import { HeroPhoto, HERO_MOBILE_MEDIA, HERO_SIZES, heroSrcSet } from "./heroImages";
 
 // Fondo del Hero: fotos reales de las fincas administradas, con fundido y zoom lento (CSS en globals.css).
-// Se usan las portadas de cada finca; en móvil la misma foto, recortada al centro.
-// Bellevue va primero: su portada pesa ~90 KB (Bambú ~280 KB) y es la imagen LCP.
+// Escritorio/tablet: la portada horizontal en WEBP (hasta 1200 px).
+// Móvil: recorte vertical central de la misma foto (public/hero, generado con scripts/generate-hero-mobile.js):
+// misma zona visible, pero Bellevue pesa ~18 KB en vez de ~90 KB.
 const HERO_SLIDES: { name: string; href: string; photo: HeroPhoto }[] = [
     {
         name: "Casa Bellevue",
         href: "/propiedades/casa-bellevue",
-        photo: { desktop: "casa-bellevue/bellevue-1", mobile: "casa-bellevue/bellevue-1", alt: "Casa Bellevue con piscina infinita, finca administrada por Villeta Conserje en Villeta" },
+        photo: { desktop: "casa-bellevue/bellevue-1", mobile: "/hero/bellevue-1-mobile.webp", alt: "Casa Bellevue con piscina infinita, finca administrada por Villeta Conserje en Villeta" },
     },
     {
         name: "Casa Bambú",
         href: "/propiedades/casa-bambu",
-        photo: { desktop: "casa-bambu/bambu-1", mobile: "casa-bambu/bambu-1", alt: "Piscina y jardín de Casa Bambú, finca administrada por Villeta Conserje en Villeta" },
+        photo: { desktop: "casa-bambu/bambu-1", mobile: "/hero/bambu-1-mobile.webp", alt: "Piscina y jardín de Casa Bambú, finca administrada por Villeta Conserje en Villeta" },
     },
 ];
+const LCP_PHOTO = HERO_SLIDES[0].photo;
 
 export function Hero() {
     return (
         <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-32 sm:pt-36 sm:pb-44 flex items-center overflow-hidden bg-stone-900">
-            {/* Precarga de la foto principal (LCP): React la sube al <head> para que empiece a bajar antes que CSS/fuentes */}
+            {/* Precarga de la foto principal (LCP), una por tipo de pantalla: React la sube al <head> */}
+            <link rel="preload" as="image" href={LCP_PHOTO.mobile} media={HERO_MOBILE_MEDIA} fetchPriority="high" />
             <link
                 rel="preload"
                 as="image"
-                href="/images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-1200.WEBP"
-                imageSrcSet="/images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-640.WEBP 640w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-750.WEBP 750w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-828.WEBP 828w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-1080.WEBP 1080w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-1200.WEBP 1200w"
-                imageSizes="(max-width: 639px) 300vw, 100vw"
+                href={`/images/${LCP_PHOTO.desktop.replace("/", "/nextImageExportOptimizer/")}-opt-1200.WEBP`}
+                imageSrcSet={heroSrcSet(LCP_PHOTO.desktop)}
+                imageSizes={HERO_SIZES}
+                media="(min-width: 640px)"
                 fetchPriority="high"
             />
             {/* Fondo: pase de fotos reales con fundido y zoom lento. La primera es la imagen LCP; la segunda se pide tras la carga */}
