@@ -21,7 +21,7 @@ const HERO_SLIDES: { name: string; href: string; photo: HeroPhoto }[] = [
 
 export function Hero() {
     return (
-        <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-16 sm:pt-36 sm:pb-24 flex items-center overflow-hidden bg-stone-900">
+        <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-36 sm:pt-36 sm:pb-48 flex items-center overflow-hidden bg-stone-900">
             {/* Fondo: pase de fotos reales con fundido y zoom lento. La primera es la imagen LCP; la segunda se pide tras la carga */}
             <div className="absolute inset-0 z-0">
                 {HERO_SLIDES.map((slide, i) => (
@@ -30,22 +30,26 @@ export function Hero() {
                     </div>
                 ))}
                 {/* Overlays de gradiente para contraste legibilidad */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/90" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/50" />
                 {/* Velo direccional detrás del texto (izquierda): mantiene el contraste aunque la foto tenga zonas claras o cálidas */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/0 sm:via-black/35" />
+                {/* Difuminado inferior: la foto se funde con el fondo blanco de la sección siguiente, sin corte */}
+                <div className="absolute inset-x-0 bottom-0 h-28 sm:h-44 bg-gradient-to-b from-transparent via-white/60 to-white dark:via-zinc-900/60 dark:to-zinc-900" />
             </div>
 
-            {/* Rótulo discreto con la finca que se está mostrando */}
-            <div className="absolute z-20 left-4 sm:left-8" style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}>
-                {HERO_SLIDES.map((slide, i) => (
-                    <Link
-                        key={slide.href}
-                        href={slide.href}
-                        className={`hero-slide hero-slide-${i + 1} absolute bottom-0 left-0 whitespace-nowrap text-[11px] uppercase tracking-widest text-white/80 hover:text-gold transition-colors`}
-                    >
-                        {slide.name} · Villeta →
-                    </Link>
-                ))}
+            {/* Rótulo discreto con la finca que se está mostrando (por encima del difuminado) */}
+            <div className="absolute inset-x-0 z-20 bottom-28 sm:bottom-40">
+                <Container className="relative">
+                    {HERO_SLIDES.map((slide, i) => (
+                        <Link
+                            key={slide.href}
+                            href={slide.href}
+                            className={`hero-slide hero-slide-${i + 1} absolute bottom-0 whitespace-nowrap text-[11px] uppercase tracking-widest text-white/80 hover:text-gold transition-colors`}
+                        >
+                            {slide.name} · Villeta →
+                        </Link>
+                    ))}
+                </Container>
             </div>
 
             <Container className="relative z-10 w-full">
