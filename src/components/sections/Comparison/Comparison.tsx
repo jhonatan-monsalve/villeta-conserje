@@ -41,7 +41,28 @@ export function Comparison() {
                     </p>
                 </div>
 
-                <div className="overflow-hidden rounded-xl border border-border dark:border-white/10 shadow-sm bg-white dark:bg-zinc-900">
+                {/* Móvil: una tarjeta por característica (la tabla de 3 columnas no cabe en 375 px) */}
+                <ul className="sm:hidden space-y-3">
+                    {ROWS.map((row, i) => (
+                        <li key={i} className="rounded-xl border border-border dark:border-white/10 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+                            <div className="flex items-center gap-2.5 px-4 pt-4 pb-3 text-base font-semibold text-text-main dark:text-white">
+                                <row.icon className="text-primary text-xl shrink-0" aria-hidden="true" />
+                                {row.label}
+                            </div>
+                            <div className="px-4 pb-3 flex items-start gap-2 text-sm text-text-sub dark:text-gray-400">
+                                <MdClose className="text-red-400 text-lg shrink-0 mt-0.5" aria-hidden="true" />
+                                <span><span className="sr-only">Gestión tradicional: </span><span className="text-xs uppercase tracking-wide text-zinc-400 block">Tradicional</span>{row.traditional}</span>
+                            </div>
+                            <div className="px-4 py-3 flex items-start gap-2 text-sm font-medium text-text-main dark:text-white bg-primary/5 border-t border-border dark:border-white/10">
+                                <MdCheckCircle className="text-primary text-lg shrink-0 mt-0.5" aria-hidden="true" />
+                                <span><span className="sr-only">Villeta Conserje: </span><span className="text-xs uppercase tracking-wide text-primary font-bold block">Villeta Conserje</span>{row.villeta}</span>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+
+                {/* Tablet y escritorio: tabla comparativa */}
+                <div className="hidden sm:block overflow-hidden rounded-xl border border-border dark:border-white/10 shadow-sm bg-white dark:bg-zinc-900">
                     {/* Header */}
                     <div className="grid grid-cols-12 bg-gray-50 dark:bg-zinc-800/50 border-b border-border dark:border-white/10">
                         <div className="col-span-4 p-4 sm:p-6 text-sm sm:text-base font-semibold text-text-main dark:text-white">

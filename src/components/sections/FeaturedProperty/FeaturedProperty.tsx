@@ -12,6 +12,29 @@ import { ListingStats } from "@/components/ui/DynamicStats";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
+/**
+ * Gesto de deslizar (criterio Apple "Designing Fluid Interfaces"): la foto sigue al dedo 1:1 y, al soltar,
+ * se proyecta la inercia para decidir si pasa a la siguiente/anterior. Devuelve 1 (siguiente), -1 (anterior) o 0.
+ */
+function projectMomentum(velocity: number, decelerationRate = 0.998) {
+    return ((velocity / 1000) * decelerationRate) / (1 - decelerationRate);
+}
+
+function swipeDirection(offsetX: number, velocityX: number, width: number): -1 | 0 | 1 {
+    const projected = offsetX + projectMomentum(velocityX);
+    if (projected < -width * 0.25) return 1;
+    if (projected > width * 0.25) return -1;
+    return 0;
+}
+
+// Arrastre horizontal 1:1 con el dedo y vuelta al centro con resorte sin rebote (críticamente amortiguado)
+const SWIPE_DRAG_PROPS = {
+    drag: "x" as const,
+    dragSnapToOrigin: true,
+    dragMomentum: false,
+    dragTransition: { bounceStiffness: 400, bounceDamping: 40 },
+};
+
 interface LightboxModalProps {
     images: string[];
     propertyName: string;
@@ -66,7 +89,16 @@ function LightboxModal({ images, propertyName, propertySlug, initialIndex, onClo
 
                 {/* Main Large Image Container */}
                 <div className="relative flex-1 my-4 flex items-center justify-center overflow-hidden">
-                    <div className="relative w-full h-full max-w-5xl max-h-[70vh] rounded-xl overflow-hidden shadow-2xl bg-zinc-950">
+                    <motion.div
+                        {...SWIPE_DRAG_PROPS}
+                        onDragEnd={(e, info) => {
+                            const width = (e.currentTarget as HTMLElement | null)?.getBoundingClientRect?.().width || window.innerWidth;
+                            const dir = swipeDirection(info.offset.x, info.velocity.x, width);
+                            if (dir === 1) handleNext();
+                            if (dir === -1) handlePrev();
+                        }}
+                        className="relative w-full h-full max-w-5xl max-h-[70vh] rounded-xl overflow-hidden shadow-2xl bg-zinc-950 cursor-grab active:cursor-grabbing"
+                    >
                         {images.map((img, idx) => (
                             <div
                                 key={idx}
@@ -80,11 +112,12 @@ function LightboxModal({ images, propertyName, propertySlug, initialIndex, onClo
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 1024px"
                                     className="object-contain"
+                                    draggable={false}
                                     priority={Math.abs(idx - currentIndex) <= 1}
                                 />
                             </div>
                         ))}
-                    </div>
+                    </motion.div>
 
                     {/* Navigation Arrows */}
                     <button
@@ -154,7 +187,10 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
+    // Si la persona desliza o toca las flechas, toma el control: se detiene el pase automático
+    const [userControlled, setUserControlled] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
+    const wasDragged = useRef(false);
 
     // Solo se reproduce cuando la tarjeta está en pantalla: así no descarga fotos mientras carga la página
     useEffect(() => {
@@ -172,24 +208,34 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
     };
 
     useEffect(() => {
-        if (!isVisible || isHovered || images.length <= 1) return;
+        if (!isVisible || isHovered || userControlled || images.length <= 1) return;
         // Transición automática suave cada 2.5 segundos para dar tiempo a apreciar cada fotografía
         const timer = setInterval(() => {
             setCurrentIndex((prev) => (prev + 1) % images.length);
         }, 2500);
         return () => clearInterval(timer);
-    }, [isVisible, isHovered, images.length]);
+    }, [isVisible, isHovered, userControlled, images.length]);
+
+    const goPrev = () => {
+        setUserControlled(true);
+        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+    };
+
+    const goNext = () => {
+        setUserControlled(true);
+        setCurrentIndex((prev) => (prev + 1) % images.length);
+    };
 
     const handlePrev = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
-        setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+        goPrev();
     };
 
     const handleNext = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
-        setCurrentIndex((prev) => (prev + 1) % images.length);
+        goNext();
     };
 
     return (
@@ -198,14 +244,28 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
             className="aspect-video w-full overflow-hidden mb-6 rounded-lg relative bg-zinc-900 shadow-inner group/carousel select-none cursor-pointer"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            onClick={() => onOpenLightbox(currentIndex)}
+            onClick={() => {
+                // Un deslizamiento no debe abrir la galería ampliada
+                if (wasDragged.current) { wasDragged.current = false; return; }
+                onOpenLightbox(currentIndex);
+            }}
         >
-            {/* Crossfade de imágenes superpuestas sin pantalla negra */}
-            <div className="absolute inset-0">
+            {/* Crossfade de imágenes superpuestas sin pantalla negra; se puede deslizar con el dedo */}
+            <motion.div
+                {...SWIPE_DRAG_PROPS}
+                className="absolute inset-0"
+                onDragStart={() => { wasDragged.current = true; setUserControlled(true); }}
+                onDragEnd={(_, info) => {
+                    const width = containerRef.current?.offsetWidth || 300;
+                    const dir = swipeDirection(info.offset.x, info.velocity.x, width);
+                    if (dir === 1) goNext();
+                    if (dir === -1) goPrev();
+                }}
+            >
                 {images.map((img, idx) => isNear(idx) && (
                     <div
                         key={idx}
-                        className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                        className={`absolute inset-0 transition-opacity ease-in-out ${userControlled ? "duration-300" : "duration-1000"} ${
                             idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                         }`}
                     >
@@ -216,10 +276,11 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
                             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 80vw"
                             className="object-cover group-hover/carousel:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
+                            draggable={false}
                         />
                     </div>
                 ))}
-            </div>
+            </motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none z-10" />
 
 

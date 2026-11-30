@@ -97,6 +97,22 @@ body {
 }
 .dark .hero-fade { --hero-fade-rgb: 24, 24, 27; }
 
+/*
+ * FAQ: apertura suave de <details> (mejora progresiva). En navegadores con ::details-content
+ * (Chrome/Edge recientes) la respuesta se despliega en 300 ms; en el resto se abre al instante, igual que antes.
+ */
+.faq-item { interpolate-size: allow-keywords; }
+.faq-item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: block-size 300ms ease-out, opacity 300ms ease-out, content-visibility 300ms allow-discrete;
+}
+.faq-item[open]::details-content { block-size: auto; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .faq-item::details-content { transition: none; }
+}
+
 /* Sin movimiento si el usuario lo pide: solo la primera foto, fija */
 @media (prefers-reduced-motion: reduce) {
     .hero-slide-1, .hero-slide-2, .hero-zoom { animation: none; }

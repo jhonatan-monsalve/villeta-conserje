@@ -41,10 +41,10 @@ export function FAQ() {
                 <h2 className="text-3xl font-bold text-text-main dark:text-white mb-8 text-center">Preguntas Frecuentes</h2>
                 <div className="space-y-4 mb-16">
                     {FAQS.map((faq, i) => (
-                        <details key={i} className="group bg-surface-light dark:bg-zinc-900 rounded-lg border border-border dark:border-white/10 overflow-hidden">
+                        <details key={i} className="faq-item group bg-surface-light dark:bg-zinc-900 rounded-lg border border-border dark:border-white/10 overflow-hidden">
                             <summary className="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-text-main dark:text-white">
                                 <span>{faq.q}</span>
-                                <span className="transition group-open:rotate-180">
+                                <span className="transition-transform duration-300 ease-out group-open:rotate-180" aria-hidden="true">
                                     <MdExpandMore className="text-2xl" />
                                 </span>
                             </summary>
