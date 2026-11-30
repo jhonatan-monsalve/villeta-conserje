@@ -98,7 +98,7 @@ export function Header() {
                     </Link>
 
                     {/* ── Desktop Nav ── */}
-                    <nav className="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+                    <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
                         {NAV_LINKS.map((link) => {
                             const isActive = activeSection === link.id;
                             return (
@@ -106,7 +106,7 @@ export function Header() {
                                     key={link.href}
                                     href={link.href}
                                     onClick={() => handleLinkClick(link.id)}
-                                    className={`relative px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.12em] font-bold transition-all duration-300 ${
+                                    className={`relative px-2.5 xl:px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.12em] font-bold transition-all duration-300 ${
                                         isActive
                                             ? "text-primary bg-primary/10"
                                             : "text-zinc-500 hover:text-primary hover:bg-primary/5"
@@ -127,16 +127,18 @@ export function Header() {
                     {/* ── Actions ── */}
                     <div className="flex items-center gap-3">
                         {/* CTA principal — desktop */}
-                        <Link href="/valoracion" className="hidden md:block" onClick={() => handleLinkClick("valoracion")}>
-                            <span className="group inline-flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.14em] bg-primary text-white pl-5 pr-4 py-2.5 rounded-full hover:bg-gold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-px">
-                                Solicitar Valoración
+                        <Link href="/valoracion" className="hidden lg:block" onClick={() => handleLinkClick("valoracion")}>
+                            <span className="group inline-flex items-center gap-2 whitespace-nowrap font-sans text-[11px] font-bold uppercase tracking-[0.14em] bg-gold text-primary-dark pl-5 pr-4 py-2.5 rounded-full hover:bg-gold-light transition-all duration-300 shadow-md shadow-gold/20 hover:shadow-lg hover:-translate-y-px active:scale-[0.97]">
+                                {/* Texto completo en pantallas anchas; corto en tablet para que el menú no se desborde */}
+                                <span className="hidden xl:inline">Solicitar valoración gratuita</span>
+                                <span className="xl:hidden">Valoración gratuita</span>
                                 <HiArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-0.5" />
                             </span>
                         </Link>
 
                         {/* Hamburgesa — mobile */}
                         <button
-                            className="md:hidden relative flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 bg-white text-zinc-700 hover:border-primary hover:text-primary transition-all duration-200"
+                            className="lg:hidden relative flex items-center justify-center w-10 h-10 rounded-full border border-zinc-200 bg-white text-zinc-700 hover:border-primary hover:text-primary transition-all duration-200"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                         >
@@ -152,7 +154,7 @@ export function Header() {
 
                 {/* ── Mobile Menu ── */}
                 <div
-                    className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+                    className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
                         isMenuOpen ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0"
                     }`}
                 >
@@ -186,9 +188,9 @@ export function Header() {
                         <Link
                             href="/valoracion"
                             onClick={() => setIsMenuOpen(false)}
-                            className="flex items-center justify-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.14em] bg-primary text-white px-6 py-3.5 rounded-xl hover:bg-gold transition-all duration-300 shadow-md mx-1"
+                            className="flex items-center justify-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.14em] bg-gold text-primary-dark px-6 py-3.5 rounded-xl hover:bg-gold-light transition-all duration-300 shadow-md mx-1 active:scale-[0.97]"
                         >
-                            Solicitar Valoración Gratuita
+                            Solicitar valoración gratuita
                             <HiArrowRight />
                         </Link>
                     </nav>

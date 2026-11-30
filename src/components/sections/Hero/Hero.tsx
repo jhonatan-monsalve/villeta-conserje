@@ -81,8 +81,8 @@ export function Hero() {
 
                     <div className="flex flex-col sm:flex-row gap-6">
                         <a href="#valoracion">
-                            <Button className="w-full sm:w-auto font-sans font-semibold uppercase tracking-[0.15em] bg-[#10221a] text-white px-10 py-5 rounded-[6px] hover:bg-gold hover:text-white transition-all duration-300 shadow-xl border border-white/10 text-sm active:scale-95">
-                                Solicitar Valoración
+                            <Button variant="secondary" className="w-full sm:w-auto font-sans font-semibold uppercase tracking-wider sm:tracking-[0.15em] px-5 sm:px-10 py-5 rounded-[6px] shadow-xl text-sm">
+                                Solicitar valoración gratuita
                             </Button>
                         </a>
                         <a href="#servicios">

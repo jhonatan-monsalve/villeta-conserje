@@ -20,7 +20,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                     "disabled:opacity-50 disabled:pointer-events-none select-none",
                     {
                         "bg-primary text-white hover:bg-primary/90 shadow-md hover:shadow-primary/30 hover:-translate-y-0.5": variant === "primary",
-                        "bg-gold text-white hover:bg-gold/90 shadow-md hover:shadow-gold/30 hover:-translate-y-0.5": variant === "secondary",
+                        // Dorado de marca: texto verde oscuro para contraste legible (el blanco sobre dorado queda ~2:1)
+                        "bg-gold text-primary-dark hover:bg-gold-light shadow-md shadow-gold/20 hover:shadow-gold/40 hover:-translate-y-0.5 focus-visible:ring-primary": variant === "secondary",
                         "border border-primary/30 text-primary hover:bg-primary/5 hover:border-primary": variant === "outline",
                         "hover:bg-gray-100 dark:hover:bg-white/10": variant === "ghost",
 

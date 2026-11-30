@@ -32,7 +32,7 @@ export function Testimonials() {
                     {/* Botón dorado de marca; texto verde oscuro para buen contraste sobre el dorado. Responde al instante al pulsar */}
                     <a
                         href="#valoracion"
-                        className="inline-block bg-gold hover:bg-gold-light text-primary-dark px-10 py-5 rounded-lg shadow-2xl shadow-gold/30 transition-all duration-200 ease-out font-bold text-lg hover:-translate-y-0.5 active:scale-[0.97] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        className="inline-block bg-gold hover:bg-gold-light text-primary-dark px-10 py-5 rounded-lg shadow-2xl shadow-gold/30 transition-all duration-200 ease-out font-bold text-base uppercase tracking-[0.12em] hover:-translate-y-0.5 active:scale-[0.97] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
                         Solicitar valoración gratuita
                     </a>

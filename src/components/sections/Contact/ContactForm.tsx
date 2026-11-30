@@ -281,13 +281,13 @@ export function ContactForm() {
                                 "group relative overflow-hidden text-lg py-4 transition-all duration-300",
                                 (hasAttemptedSubmit && !isFormComplete)
                                     ? "bg-white text-primary border-2 border-primary hover:bg-white cursor-not-allowed"
-                                    : "bg-primary text-white border-2 border-transparent hover:bg-primary/95 shadow-lg",
+                                    : "bg-gold text-primary-dark border-2 border-transparent hover:bg-gold-light shadow-lg shadow-gold/20",
                                 status === 'success' ? 'bg-green-600 hover:bg-green-700' : ''
                             )}
                         >
                             <span className="relative z-10 flex items-center justify-center gap-2 font-bold uppercase tracking-wide">
                                 {isSubmitting && 'Enviando...'}
-                                {!isSubmitting && status === 'idle' && <>Solicitar Mi Valoración <MdSend className="group-hover:translate-x-1 transition-transform" /></>}
+                                {!isSubmitting && status === 'idle' && <>Solicitar valoración gratuita <MdSend className="group-hover:translate-x-1 transition-transform" /></>}
                                 {!isSubmitting && status === 'success' && '¡Solicitud Recibida!'}
                             </span>
                         </Button>

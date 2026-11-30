@@ -69,7 +69,7 @@ export function Solution() {
                     <div className="mt-12 text-center">
                         <a href="#valoracion" className="inline-block">
                             <Button variant="secondary" size="lg" className="uppercase tracking-wider gap-2">
-                                Quiero Mi Valoración Gratuita
+                                Solicitar valoración gratuita
                                 <HiArrowRight className="text-xl" />
                             </Button>
                         </a>

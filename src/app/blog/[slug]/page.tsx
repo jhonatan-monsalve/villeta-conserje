@@ -182,8 +182,8 @@ export default async function BlogPostDetail({ params }: Props) {
                             </p>
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                 <Link href="/#valoracion" className="w-full sm:w-auto">
-                                    <Button variant="primary" size="lg" className="w-full sm:w-auto px-8">
-                                        Solicitar Mi Valoración Gratuita
+                                    <Button variant="secondary" size="lg" className="w-full sm:w-auto px-8">
+                                        Solicitar valoración gratuita
                                     </Button>
                                 </Link>
                                 <a
