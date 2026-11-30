@@ -51,45 +51,32 @@ export default function Home() {
         <div className="min-h-screen bg-background">
             <Hero />
 
-            <ScrollReveal delay={0.1}>
-                <Problem />
-            </ScrollReveal>
+            {/* Aparición suave solo en 3 secciones clave (método, propiedades, reseñas); el resto se lee sin esperar */}
+            <Problem />
 
             <ScrollReveal>
                 <Solution />
             </ScrollReveal>
 
-            <ScrollReveal>
-                <Comparison />
-            </ScrollReveal>
+            <Comparison />
 
             <ScrollReveal>
                 <FeaturedProperty />
             </ScrollReveal>
 
-            <ScrollReveal>
-                <Services />
-            </ScrollReveal>
+            <Services />
 
             <ScrollReveal>
                 <Testimonials />
             </ScrollReveal>
 
-            <ScrollReveal>
-                <Calculator />
-            </ScrollReveal>
+            <Calculator />
 
-            <ScrollReveal>
-                <BlogPreview />
-            </ScrollReveal>
+            <BlogPreview />
 
-            <ScrollReveal>
-                <FAQ />
-            </ScrollReveal>
+            <FAQ />
 
-            <ScrollReveal>
-                <ContactForm />
-            </ScrollReveal>
+            <ContactForm />
         </div>
     );
 }

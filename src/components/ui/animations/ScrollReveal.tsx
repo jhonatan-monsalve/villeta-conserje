@@ -19,10 +19,10 @@ export function ScrollReveal({
     const shouldReduceMotion = useReducedMotion();
 
     const directions = {
-        up: { y: 30, x: 0 },
-        down: { y: -30, x: 0 },
-        left: { x: 30, y: 0 },
-        right: { x: -30, y: 0 },
+        up: { y: 12, x: 0 },
+        down: { y: -12, x: 0 },
+        left: { x: 12, y: 0 },
+        right: { x: -12, y: 0 },
     };
 
     // Si el usuario prefiere reducir el movimiento, renderiza los hijos directamente sin animación
@@ -43,8 +43,8 @@ export function ScrollReveal({
             }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{
-                duration: 0.5,
-                delay: delay * 0.3,
+                duration: 0.4,
+                delay: delay * 0.15,
                 ease: [0.16, 1, 0.3, 1]
             }}
             style={{ width }}

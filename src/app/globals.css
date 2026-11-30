@@ -97,6 +97,24 @@ body {
 }
 .dark .hero-fade { --hero-fade-rgb: 24, 24, 27; }
 
+/* Cabecera: sólida arriba; translúcida con desenfoque al hacer scroll (el contenido se ve pasar por debajo) */
+.header-material {
+    background-color: #F8F6F3;
+    transition: background-color 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease;
+}
+.header-material.is-scrolled {
+    background-color: rgba(248, 246, 243, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .header-material.is-scrolled { background-color: rgba(248, 246, 243, 0.97); }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .header-material.is-scrolled { background-color: #F8F6F3; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
 /*
  * FAQ: apertura suave de <details> (mejora progresiva). En navegadores con ::details-content
  * (Chrome/Edge recientes) la respuesta se despliega en 300 ms; en el resto se abre al instante, igual que antes.

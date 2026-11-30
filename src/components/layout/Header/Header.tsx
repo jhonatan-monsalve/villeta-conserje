@@ -79,11 +79,9 @@ export function Header() {
 
     return (
         <div
-            className={`sticky top-0 z-50 w-full transition-all duration-500 ${
-                scrolled
-                    ? "bg-[#F8F6F3] shadow-[0_2px_24px_rgba(0,0,0,0.10)] border-b border-zinc-200"
-                    : "bg-[#F8F6F3] border-b border-zinc-100"
-            }`}
+            // Material translúcido (criterio Apple): arriba del todo es sólido y sin borde; al hacer scroll
+            // el contenido pasa por debajo con desenfoque y aparece una sombra suave en vez de una línea dura.
+            className={`header-material sticky top-0 z-50 w-full ${scrolled && !isMenuOpen ? "is-scrolled" : ""}`}
         >
             <Container>
                 <header className="flex items-center justify-between h-[72px]">
