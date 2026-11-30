@@ -61,7 +61,7 @@ export function Calculator() {
                                             key={s}
                                             onClick={() => handleSeasonChange(s)}
                                             className={`
-                                        flex-1 py-2 px-4 rounded-lg border text-sm font-medium transition-all
+                                        flex-1 py-3 px-4 rounded-lg border text-sm font-medium transition-all active:scale-[0.97]
                                         ${season === s
                                                     ? 'bg-primary text-white border-primary'
                                                     : 'bg-white dark:bg-zinc-800 text-gray-500 border-border hover:border-primary hover:text-primary'}
@@ -122,7 +122,7 @@ export function Calculator() {
                                         </button>
                                     </a>
                                 </div>
-                                <p className="text-[10px] text-center text-white/60 mt-2">*Estimación basada en ocupación del 65% y tarifa promedio de mercado.</p>
+                                <p className="text-xs text-center text-white/60 mt-2">*Estimación basada en ocupación del 65% y tarifa promedio de mercado.</p>
                             </div>
                         </div>
                     </div>

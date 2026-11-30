@@ -46,7 +46,7 @@ export function Services() {
                         </p>
                         <a
                             href="#valoracion"
-                            className="text-primary font-bold hover:underline inline-flex items-center gap-1"
+                            className="text-primary font-bold hover:underline inline-flex items-center gap-1 py-2.5"
                         >
                             Obtenga su estimación de ingresos
                             <MdArrowOutward className="text-lg" />

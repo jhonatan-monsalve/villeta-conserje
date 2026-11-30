@@ -29,30 +29,15 @@ export function Testimonials() {
                 </div>
 
                 <div className="mt-16 text-center">
-                    <a href="#valoracion" className="inline-block">
-                        <button className="heartbeat-button bg-[#2C5F4F] hover:bg-[#10221a] text-white px-10 py-5 rounded-lg shadow-2xl transition-all duration-300 font-bold text-lg">
-                            Quiero que mi propiedad sea la próxima de 5 estrellas
-                        </button>
+                    {/* Sin latido en bucle: el botón destaca por color y tamaño; responde al instante al pulsar */}
+                    <a
+                        href="#valoracion"
+                        className="inline-block bg-[#2C5F4F] hover:bg-[#10221a] text-white px-10 py-5 rounded-lg shadow-2xl transition-all duration-200 ease-out font-bold text-lg hover:-translate-y-0.5 active:scale-[0.97] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    >
+                        Quiero que mi propiedad sea la próxima de 5 estrellas
                     </a>
                 </div>
             </Container>
-
-            <style jsx>{`
-        @keyframes heartbeat {
-          0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(44, 95, 79, 0.7); }
-          15% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(44, 95, 79, 0); }
-          30% { transform: scale(1); box-shadow: 0 0 0 0 rgba(44, 95, 79, 0.7); }
-          45% { transform: scale(1.08); box-shadow: 0 0 0 15px rgba(44, 95, 79, 0); }
-          100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(44, 95, 79, 0.7); }
-        }
-        .heartbeat-button {
-          animation: heartbeat 2.5s ease-in-out infinite;
-        }
-        .heartbeat-button:hover {
-          animation-play-state: paused;
-          transform: scale(1.1);
-        }
-      `}</style>
         </section>
     );
 }
@@ -110,7 +95,7 @@ function TestimonialCard({ testimonial }: { testimonial: ReviewItem }) {
                                     e.stopPropagation();
                                     setIsExpanded(true);
                                 }}
-                                className="text-xs font-bold text-primary hover:text-primary-dark underline decoration-2 underline-offset-4 focus:outline-none"
+                                className="text-xs font-bold text-primary hover:text-primary-dark underline decoration-2 underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded py-3"
                             >
                                 Leer más
                             </button>
@@ -119,7 +104,7 @@ function TestimonialCard({ testimonial }: { testimonial: ReviewItem }) {
                             href={testimonial.airbnbUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="ml-auto text-xs font-bold text-[#FF385C] hover:underline flex items-center gap-1.5 transition-colors"
+                            className="ml-auto text-xs font-bold text-[#FF385C] hover:underline flex items-center gap-1.5 transition-colors py-3"
                         >
                             Ver en Airbnb
                             <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="presentation" focusable="false" style={{ display: 'block', fill: 'currentcolor', height: '11px', width: '11px' }}><path d="m26.71 10.21 1.06 1.06a1 1 0 0 1 0 1.41l-14.85 14.86a3 3 0 0 1 -2.13.88l-6.52.01a1 1 0 0 1 -1.01-1.02l.02-6.5a3 3 0 0 1 .88-2.12l14.85-14.86a1 1 0 0 1 1.41 0l1.06 1.06a1 1 0 0 1 0 1.41l-12.33 12.33a1 1 0 0 0 0 1.41l1.41 1.41a1 1 0 0 0 1.41 0l12.33-12.33a1 1 0 0 1 2.31 -.01zm-13.44 6.31 4.24 4.24 8.49-8.49-4.24-4.24z"></path></svg>

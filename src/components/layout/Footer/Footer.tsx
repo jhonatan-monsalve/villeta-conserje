@@ -26,21 +26,21 @@ export function Footer() {
                     {/* Col 2: Navigation - Takes 2 columns */}
                     <div className="lg:col-span-2 flex flex-col gap-5">
                         <h2 className="font-display text-[#064e3b] text-base font-semibold tracking-wide">Navegación</h2>
-                        <nav className="flex flex-col gap-3">
-                            <Link href="/" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Inicio</Link>
-                            <Link href="/administracion-airbnb-villeta" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Administración Airbnb en Villeta</Link>
-                            <Link href="/#comparativa" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Comparativa</Link>
-                            <Link href="/#servicios" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Servicios</Link>
-                            <Link href="/#reviews" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Testimonios</Link>
-                            <Link href="/valoracion" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Valoración</Link>
-                            <Link href="/blog" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Blog</Link>
+                        <nav className="flex flex-col">
+                            <Link href="/" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Inicio</Link>
+                            <Link href="/administracion-airbnb-villeta" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Administración Airbnb en Villeta</Link>
+                            <Link href="/#comparativa" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Comparativa</Link>
+                            <Link href="/#servicios" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Servicios</Link>
+                            <Link href="/#reviews" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Testimonios</Link>
+                            <Link href="/valoracion" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Valoración</Link>
+                            <Link href="/blog" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Blog</Link>
                         </nav>
                         <h2 className="font-display text-[#064e3b] text-base font-semibold tracking-wide mt-2">Fincas administradas</h2>
-                        <nav className="flex flex-col gap-3" aria-label="Fincas administradas">
+                        <nav className="flex flex-col" aria-label="Fincas administradas">
                             {SITE_CONFIG.properties.map((p) => (
-                                <Link key={p.slug} href={`/propiedades/${p.slug}`} className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">{p.name}</Link>
+                                <Link key={p.slug} href={`/propiedades/${p.slug}`} className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">{p.name}</Link>
                             ))}
-                            <Link href="/blog/requisitos-legales-airbnb-villeta-rnt" className="text-sm hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Requisitos legales (RNT)</Link>
+                            <Link href="/blog/requisitos-legales-airbnb-villeta-rnt" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Requisitos legales (RNT)</Link>
                         </nav>
                     </div>
 
@@ -52,7 +52,7 @@ export function Footer() {
                                 href={SITE_CONFIG.contact.support.whatsappLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 hover:text-primary transition-all group text-sm"
+                                className="flex items-center gap-3 py-2.5 hover:text-primary transition-all group text-sm"
                             >
                                 <FaWhatsapp className="text-xl text-gold group-hover:scale-110 transition-transform" />
                                 <span className="font-medium">+(57) {SITE_CONFIG.whatsapp}</span>
@@ -60,7 +60,7 @@ export function Footer() {
                             <EmailOff>
                                 <a
                                     href={SITE_CONFIG.contact.support.emailLink}
-                                    className="flex items-center gap-3 hover:text-primary transition-all group text-sm"
+                                    className="flex items-center gap-3 py-2.5 hover:text-primary transition-all group text-sm"
                                     title="Enviar un correo electrónico"
                                 >
                                     <FaEnvelope className="text-gold group-hover:scale-110 transition-transform" size={18} />
@@ -105,7 +105,7 @@ export function Footer() {
                             <p className="text-xs uppercase tracking-widest text-[#064e3b] font-bold mb-2 group-hover:text-primary transition-colors">
                                 Superanfitrión Airbnb
                             </p>
-                            <p className="text-[11px] text-zinc-600 leading-relaxed">
+                            <p className="text-xs text-zinc-600 leading-relaxed">
                                 <DynamicReviewCount /> reseñas verificadas con <DynamicRating fractionDigits={2} />★ de promedio.
                             </p>
                         </a>
@@ -114,14 +114,14 @@ export function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="pt-8 border-t border-zinc-200/60 flex flex-col md:flex-row justify-between items-center gap-6 md:pr-24">
-                    <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6 text-[10px] uppercase tracking-wider font-semibold opacity-70">
+                    <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6 text-xs uppercase tracking-wider font-semibold opacity-70">
                         <p>© {new Date().getFullYear()} {SITE_CONFIG.name}</p>
-                        <div className="flex gap-4 text-[9px]">
-                            <Link href="/login" className="hover:text-primary hover:opacity-100 transition-all">Acceso Propietarios</Link>
+                        <div className="flex gap-4 text-xs">
+                            <Link href="/login" className="py-3 hover:text-primary hover:opacity-100 transition-all">Acceso Propietarios</Link>
                             <span className="opacity-30">•</span>
-                            <Link href="/privacidad" className="hover:text-primary hover:opacity-100 transition-all">Privacidad</Link>
+                            <Link href="/privacidad" className="py-3 hover:text-primary hover:opacity-100 transition-all">Privacidad</Link>
                             <span className="opacity-30">•</span>
-                            <Link href="/terminos" className="hover:text-primary hover:opacity-100 transition-all">Términos</Link>
+                            <Link href="/terminos" className="py-3 hover:text-primary hover:opacity-100 transition-all">Términos</Link>
                         </div>
                     </div>
 
@@ -129,7 +129,7 @@ export function Footer() {
                         href="https://techdetodos.com"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[8px] opacity-40 hover:opacity-80 hover:text-primary transition-all uppercase tracking-[0.3em] font-black"
+                        className="text-xs opacity-40 hover:opacity-80 hover:text-primary transition-all uppercase tracking-[0.3em] font-black"
                     >
                         Desarrollado por Tech de Todos
                     </a>

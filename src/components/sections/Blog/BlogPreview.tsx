@@ -40,7 +40,7 @@ export function BlogPreview() {
                                         style={{ objectPosition: post.imagePosition || "center" }}
                                     />
                                     <div className="absolute top-3 left-3">
-                                        <span className="bg-primary/90 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest px-2 py-1 rounded-md">
+                                        <span className="bg-primary/90 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest px-2 py-1 rounded-md">
                                             {post.category}
                                         </span>
                                     </div>
@@ -48,7 +48,7 @@ export function BlogPreview() {
 
                                 <div className="sm:w-3/5 p-6 flex flex-col justify-between">
                                     <div>
-                                        <div className="flex items-center gap-2 text-[10px] text-text-sub font-bold uppercase tracking-tighter mb-3">
+                                        <div className="flex items-center gap-2 text-xs text-text-sub font-bold uppercase tracking-tighter mb-3">
                                             <span>{post.date}</span>
                                             <span className="w-1 h-1 rounded-full bg-border"></span>
                                             <span className="flex items-center gap-1"><HiClock /> {post.readTime}</span>

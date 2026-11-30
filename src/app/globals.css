@@ -26,8 +26,13 @@ html {
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-primary);
-    letter-spacing: 0.5px;
   }
+
+  /* Tracking según tamaño (criterio Apple): títulos grandes ligeramente más juntos, pequeños neutros.
+     Las clases tracking-* de Tailwind siguen pudiendo sobrescribirlo. */
+  h1, h2 { letter-spacing: -0.015em; }
+  h3 { letter-spacing: -0.01em; }
+  h4, h5, h6 { letter-spacing: 0; }
 
   /* Apply secondary font to form elements */
   input, textarea, select {

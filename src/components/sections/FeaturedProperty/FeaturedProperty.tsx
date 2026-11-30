@@ -224,10 +224,10 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
 
 
             {/* Counter & Expand Hint */}
-            <div className="absolute top-3 left-3 z-20 bg-black/70 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow border border-white/10 flex items-center gap-1.5">
+            <div className="absolute top-3 left-3 z-20 bg-black/70 backdrop-blur-md text-white text-xs font-bold px-2.5 py-1 rounded-full shadow border border-white/10 flex items-center gap-1.5">
                 <span>{currentIndex + 1} / {images.length}</span>
                 <span className="text-white/60">·</span>
-                <span className="flex items-center gap-1 text-[10px] text-primary"><HiArrowsExpand /> Ampliar</span>
+                <span className="flex items-center gap-1 text-xs text-primary"><HiArrowsExpand /> Ampliar</span>
             </div>
 
             {/* Navigation Arrows */}
@@ -236,14 +236,14 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
                     <button
                         onClick={handlePrev}
                         aria-label="Foto anterior"
-                        className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-sm transition-all opacity-0 group-hover/carousel:opacity-100 shadow-md hover:scale-110 active:scale-95"
+                        className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-sm transition-all opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 shadow-md hover:scale-110 active:scale-95"
                     >
                         <HiChevronLeft className="text-xl" />
                     </button>
                     <button
                         onClick={handleNext}
                         aria-label="Foto siguiente"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-sm transition-all opacity-0 group-hover/carousel:opacity-100 shadow-md hover:scale-110 active:scale-95"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-sm transition-all opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 shadow-md hover:scale-110 active:scale-95"
                     >
                         <HiChevronRight className="text-xl" />
                     </button>
@@ -252,7 +252,7 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
 
             {/* Pagination Dots */}
             {images.length > 1 && (
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20 max-w-[80%] overflow-x-auto py-1 px-2.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex z-20 max-w-[80%] overflow-x-auto px-1.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
                     {images.map((_, idx) => (
                         <button
                             key={idx}
@@ -262,12 +262,17 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
                                 setCurrentIndex(idx);
                             }}
                             aria-label={`Ver foto ${idx + 1}`}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                                idx === currentIndex
-                                    ? "w-5 bg-white shadow-md"
-                                    : "w-1.5 bg-white/40 hover:bg-white/70"
-                            }`}
-                        />
+                            // Área táctil más grande que el punto visible
+                            className="group/dot flex items-center justify-center px-1 py-2.5"
+                        >
+                            <span
+                                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                                    idx === currentIndex
+                                        ? "w-5 bg-white shadow-md"
+                                        : "w-1.5 bg-white/40 group-hover/dot:bg-white/70"
+                                }`}
+                            />
+                        </button>
                     ))}
                 </div>
             )}
@@ -329,7 +334,7 @@ export function FeaturedProperty() {
                                             <div className="flex items-center gap-0.5 text-[#C9A961] mb-0.5">
                                                 {[...Array(5)].map((_, i) => <HiStar key={i} size={14} className="fill-current" />)}
                                             </div>
-                                            <p className="text-[10px] font-black text-text-main dark:text-gray-300">
+                                            <p className="text-xs font-black text-text-main dark:text-gray-300">
                                                 <ListingStats
                                                     airbnbUrl={prop.airbnbUrl}
                                                     fallbackReviews={prop.defaultReviewsCount}
@@ -358,7 +363,7 @@ export function FeaturedProperty() {
                                         rel="noopener noreferrer"
                                         className="block"
                                     >
-                                        <Button variant="outline" fullWidth className="border-zinc-300 dark:border-zinc-700 text-text-main dark:text-gray-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-xs py-2.5">
+                                        <Button variant="outline" fullWidth className="border-zinc-300 dark:border-zinc-700 text-text-main dark:text-gray-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-xs py-3.5">
                                             Ver en Airbnb ↗
                                         </Button>
                                     </a>
@@ -370,7 +375,7 @@ export function FeaturedProperty() {
                     {/* Invitation Card */}
                     <Card className="flex flex-col justify-center items-center text-center p-8 border-dashed border-primary/40 bg-zinc-50 dark:bg-zinc-900/50 relative overflow-hidden shadow-sm">
                         <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-6 shadow-inner">
-                            <HiOutlineSparkles size={32} className="animate-pulse" />
+                            <HiOutlineSparkles size={32} />
                         </div>
 
                         <h3 className="text-2xl font-display font-bold text-text-main dark:text-white mb-3">
@@ -389,7 +394,7 @@ export function FeaturedProperty() {
                             ].map((item, i) => (
                                 <div key={i} className="flex items-center gap-2.5 bg-white dark:bg-zinc-800 p-2.5 rounded-lg border border-primary/5 shadow-sm text-left">
                                     <div className="w-4 h-4 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                                        <MdVerified className="text-[10px]" />
+                                        <MdVerified className="text-xs" />
                                     </div>
                                     <span className="text-xs font-medium text-text-main dark:text-gray-300">{item}</span>
                                 </div>

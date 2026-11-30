@@ -49,8 +49,12 @@ export function FloatingWhatsApp() {
                     45% { transform: scale(1.15); }
                     100% { transform: scale(1); }
                 }
+                /* Un solo latido a los 6 s para señalar el botón; después queda quieto (no compite con el contenido) */
                 .animate-heartbeat {
-                    animation: heartbeat 2s ease-in-out infinite;
+                    animation: heartbeat 1.6s ease-in-out 6s 1;
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .animate-heartbeat { animation: none; }
                 }
             `}</style>
         </>

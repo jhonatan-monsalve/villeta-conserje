@@ -44,7 +44,7 @@ export function Hero() {
                         <Link
                             key={slide.href}
                             href={slide.href}
-                            className={`hero-slide hero-slide-${i + 1} absolute bottom-0 whitespace-nowrap text-[11px] uppercase tracking-widest text-white/80 hover:text-gold transition-colors`}
+                            className={`hero-slide hero-slide-${i + 1} absolute bottom-0 whitespace-nowrap py-3 text-xs uppercase tracking-widest text-white/80 hover:text-gold transition-colors`}
                         >
                             {slide.name} · Villeta →
                         </Link>
@@ -58,7 +58,6 @@ export function Hero() {
                     {/* H1 con la palabra clave principal, con el estilo del badge */}
                     <h1 className="font-sans inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gray-100 text-xs font-medium mb-8 tracking-widest uppercase shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)]">
                         <span className="relative flex h-2 w-2" aria-hidden="true">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
                         </span>
                         Administración de Fincas en Airbnb · Villeta
@@ -92,7 +91,7 @@ export function Hero() {
                             </Button>
                         </a>
                     </div>
-                    <p className="text-[10px] text-white/70 mt-8 tracking-wide uppercase px-1">Diagnóstico de ingresos en 24 horas</p>
+                    <p className="text-xs text-white/70 mt-8 tracking-wide uppercase px-1">Diagnóstico de ingresos en 24 horas</p>
                 </div>
             </Container>
         </section>
