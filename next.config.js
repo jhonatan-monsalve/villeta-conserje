@@ -34,6 +34,12 @@ const nextConfig = {
         nextImageExportOptimizer_generateAndUseBlurImages: "true",
         nextImageExportOptimizer_remoteImageCacheTTL: "86400",
     },
+    // Sal para los hashes de los archivos JS/CSS: cambiarla genera nombres nuevos para todos los assets.
+    // Se usó el 30/11/2026 porque Cloudflare cacheó 404 de los assets publicados (no se tenía acceso a purgar).
+    webpack: (config) => {
+        config.output.hashSalt = "vc-2026-11-30";
+        return config;
+    },
 };
 
 module.exports = nextConfig;
