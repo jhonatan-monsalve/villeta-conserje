@@ -35,7 +35,7 @@ const STEPS = [
 
 export function Solution() {
     return (
-        <section className="py-16 lg:py-24 bg-surface-light dark:bg-background-dark border-y border-border overflow-hidden relative">
+        <section className="py-16 lg:py-24 bg-surface-light dark:bg-background-dark border-b border-border overflow-hidden relative">
             <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/5 -skew-x-12 translate-x-1/4 pointer-events-none"></div>
             <Container className="relative z-10">
                 {/* 1. El problema (compacto) */}
