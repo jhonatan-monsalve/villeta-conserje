@@ -1,43 +1,52 @@
-"use client";
-
-import ExportedImage from "next-image-export-optimizer";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/buttons/Button";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { HeroPicture, HeroPhoto } from "./HeroPicture";
+
+// Fondo del Hero: fotos reales de las fincas administradas, con fundido y zoom lento (CSS en globals.css).
+// Se usan las portadas de cada finca; en móvil la misma foto, recortada al centro.
+// Bellevue va primero: su portada pesa ~90 KB (Bambú ~280 KB) y es la imagen LCP.
+const HERO_SLIDES: { name: string; href: string; photo: HeroPhoto }[] = [
+    {
+        name: "Casa Bellevue",
+        href: "/propiedades/casa-bellevue",
+        photo: { desktop: "casa-bellevue/bellevue-1", mobile: "casa-bellevue/bellevue-1", alt: "Casa Bellevue con piscina infinita, finca administrada por Villeta Conserje en Villeta" },
+    },
+    {
+        name: "Casa Bambú",
+        href: "/propiedades/casa-bambu",
+        photo: { desktop: "casa-bambu/bambu-1", mobile: "casa-bambu/bambu-1", alt: "Piscina y jardín de Casa Bambú, finca administrada por Villeta Conserje en Villeta" },
+    },
+];
 
 export function Hero() {
-    const shouldReduceMotion = useReducedMotion();
-    const { scrollY } = useScroll();
-
-    // Transformaciones optimizadas por GPU sin causar re-renders de React
-    // Respeta prefers-reduced-motion: si el usuario prefiere menos movimiento, se elimina el parallax
-    const scale = useTransform(scrollY, [0, 1000], shouldReduceMotion ? [1, 1] : [1, 1.25]);
-    const translateY = useTransform(scrollY, [0, 1000], shouldReduceMotion ? [0, 0] : [0, 400]);
-
     return (
         <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-16 sm:pt-36 sm:pb-24 flex items-center overflow-hidden bg-stone-900">
-            {/* Background Image & Parallax con Framer Motion */}
-            <motion.div 
-                className="absolute inset-0 z-0 will-change-transform"
-                style={{ 
-                    y: translateY,
-                    scale: scale,
-                    transformOrigin: "center center"
-                }}
-            >
-                <ExportedImage
-                    src="images/hero-bg.jpg"
-                    alt="Luxury villa with pool at sunset in Villeta"
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                    priority
-                    fetchPriority="high"
-                />
+            {/* Fondo: pase de fotos reales con fundido y zoom lento. La primera es la imagen LCP; la segunda se pide tras la carga */}
+            <div className="absolute inset-0 z-0">
+                {HERO_SLIDES.map((slide, i) => (
+                    <div key={slide.href} className={`hero-slide hero-slide-${i + 1} absolute inset-0 overflow-hidden`}>
+                        <HeroPicture photo={slide.photo} priority={i === 0} deferred={i > 0} />
+                    </div>
+                ))}
                 {/* Overlays de gradiente para contraste legibilidad */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/90" />
-            </motion.div>
+                {/* Velo direccional detrás del texto (izquierda): mantiene el contraste aunque la foto tenga zonas claras o cálidas */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/0 sm:via-black/35" />
+            </div>
+
+            {/* Rótulo discreto con la finca que se está mostrando */}
+            <div className="absolute z-20 left-4 sm:left-8" style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}>
+                {HERO_SLIDES.map((slide, i) => (
+                    <Link
+                        key={slide.href}
+                        href={slide.href}
+                        className={`hero-slide hero-slide-${i + 1} absolute bottom-0 left-0 whitespace-nowrap text-[11px] uppercase tracking-widest text-white/80 hover:text-gold transition-colors`}
+                    >
+                        {slide.name} · Villeta →
+                    </Link>
+                ))}
+            </div>
 
             <Container className="relative z-10 w-full">
                 <div className="max-w-4xl pt-8 sm:pt-16 pb-8">
@@ -51,12 +60,19 @@ export function Hero() {
                         Administración de Fincas en Airbnb · Villeta
                     </h1>
 
-                    <p className="text-4xl sm:text-6xl lg:text-7xl font-display font-medium text-[#F5F5F5] leading-[1.1] tracking-tight mb-8 drop-shadow-sm">
+                    <p
+                        className="text-4xl sm:text-6xl lg:text-7xl font-display font-medium text-[#F5F5F5] leading-[1.1] tracking-tight mb-8"
+                        style={{ textShadow: "0 2px 24px rgba(0,0,0,0.45)" }}
+                    >
                         ¿Cuánto Dinero Está Perdiendo <br />
-                        <span className="italic text-gold font-serif block mt-2">Tu Finca Cada Fin de Semana?</span>
+                        {/* Dorado más claro solo en el Hero: el dorado de marca pierde contraste sobre fotos cálidas */}
+                        <span className="italic font-serif block mt-2" style={{ color: "#E8CF94" }}>Tu Finca Cada Fin de Semana?</span>
                     </p>
 
-                    <p className="text-lg sm:text-xl text-gray-200 mb-12 max-w-2xl font-light leading-relaxed opacity-90">
+                    <p
+                        className="text-lg sm:text-xl text-gray-100 mb-12 max-w-2xl font-light leading-relaxed"
+                        style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
+                    >
                         Las fincas que gestionamos generan entre <strong className="text-white font-semibold">$8M y $15M al mes</strong>. Solicita tu valoración gratuita y descúbrelo en 24 horas.
                     </p>
 

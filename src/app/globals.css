@@ -43,3 +43,29 @@ html {
 body {
     overflow-x: hidden;
 }
+
+/* Hero: pase de 2 fotos con fundido (14 s por ciclo) y zoom lento tipo Ken Burns */
+.hero-slide-1 { animation: hero-fade-1 14s ease-in-out infinite; }
+.hero-slide-2 { opacity: 0; visibility: hidden; animation: hero-fade-2 14s ease-in-out infinite; }
+.hero-zoom { animation: hero-zoom 14s ease-in-out infinite alternate; transform-origin: center; }
+
+@keyframes hero-fade-1 {
+    0%, 43% { opacity: 1; visibility: visible; }
+    54%, 89% { opacity: 0; visibility: hidden; }
+    100% { opacity: 1; visibility: visible; }
+}
+@keyframes hero-fade-2 {
+    0%, 43% { opacity: 0; visibility: hidden; }
+    54%, 89% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+@keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* Sin movimiento si el usuario lo pide: solo la primera foto, fija */
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide-1, .hero-slide-2, .hero-zoom { animation: none; }
+    .hero-slide-2 { opacity: 0; visibility: hidden; }
+}
