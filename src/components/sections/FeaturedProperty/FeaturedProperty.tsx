@@ -273,7 +273,7 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
                             src={img}
                             alt={`${propertyName} Foto ${idx + 1}`}
                             fill
-                            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 80vw"
+                            sizes="(min-width: 1280px) 330px, (min-width: 1024px) 24vw, (min-width: 768px) 82vw, calc(100vw - 120px)"
                             className="object-cover group-hover/carousel:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
                             draggable={false}
