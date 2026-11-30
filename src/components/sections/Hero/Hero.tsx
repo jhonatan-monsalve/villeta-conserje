@@ -21,7 +21,7 @@ const HERO_SLIDES: { name: string; href: string; photo: HeroPhoto }[] = [
 
 export function Hero() {
     return (
-        <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-36 sm:pt-36 sm:pb-48 flex items-center overflow-hidden bg-stone-900">
+        <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-24 sm:pt-36 sm:pb-32 flex items-center overflow-hidden bg-stone-900">
             {/* Fondo: pase de fotos reales con fundido y zoom lento. La primera es la imagen LCP; la segunda se pide tras la carga */}
             <div className="absolute inset-0 z-0">
                 {HERO_SLIDES.map((slide, i) => (
@@ -34,11 +34,11 @@ export function Hero() {
                 {/* Velo direccional detrás del texto (izquierda): mantiene el contraste aunque la foto tenga zonas claras o cálidas */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/0 sm:via-black/35" />
                 {/* Difuminado inferior: la foto se funde con el fondo blanco de la sección siguiente, sin corte */}
-                <div className="absolute inset-x-0 bottom-0 h-28 sm:h-44 bg-gradient-to-b from-transparent via-white/60 to-white dark:via-zinc-900/60 dark:to-zinc-900" />
+                <div className="absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-b from-transparent to-white dark:to-zinc-900" />
             </div>
 
             {/* Rótulo discreto con la finca que se está mostrando (por encima del difuminado) */}
-            <div className="absolute inset-x-0 z-20 bottom-28 sm:bottom-40">
+            <div className="absolute inset-x-0 z-20 bottom-16 sm:bottom-20">
                 <Container className="relative">
                     {HERO_SLIDES.map((slide, i) => (
                         <Link
