@@ -51,7 +51,7 @@ export function Comparison() {
                             </div>
                             <div className="px-4 pb-3 flex items-start gap-2 text-sm text-text-sub dark:text-gray-400">
                                 <MdClose className="text-red-400 text-lg shrink-0 mt-0.5" aria-hidden="true" />
-                                <span><span className="sr-only">Gestión tradicional: </span><span className="text-xs uppercase tracking-wide text-zinc-400 block">Tradicional</span>{row.traditional}</span>
+                                <span><span className="sr-only">Gestión tradicional: </span><span className="text-xs uppercase tracking-wide text-zinc-500 block">Tradicional</span>{row.traditional}</span>
                             </div>
                             <div className="px-4 py-3 flex items-start gap-2 text-sm font-medium text-text-main dark:text-white bg-primary/5 border-t border-border dark:border-white/10">
                                 <MdCheckCircle className="text-primary text-lg shrink-0 mt-0.5" aria-hidden="true" />

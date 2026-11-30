@@ -157,22 +157,31 @@ export default function RootLayout({
                         gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
                         gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
                         try{var c=localStorage.getItem('cookie-consent');var g=c==='accepted'?'granted':(c==='rejected'?'denied':null);if(g){gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});}}catch(e){}
+                        /* GTM se carga en la primera interacción (scroll, toque, clic o tecla) o, si no la hay,
+                           5 s después de cargar la página (en tiempo inactivo). Así no bloquea la carga inicial. */
+                        var gtmLoaded = false;
+                        var gtmEvents = ['scroll','pointerdown','touchstart','keydown'];
                         function loadGTM() {
-                            var whenIdle = window.requestIdleCallback
-                                ? function(cb) { window.requestIdleCallback(cb, { timeout: 3000 }); }
-                                : function(cb) { setTimeout(cb, 1000); };
-                            whenIdle(function() {
-                                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                                })(window,document,'script','dataLayer','GTM-5HFRPSX4');
-                            });
+                            if (gtmLoaded) return;
+                            gtmLoaded = true;
+                            gtmEvents.forEach(function(ev) { window.removeEventListener(ev, loadGTM); });
+                            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                            })(window,document,'script','dataLayer','GTM-5HFRPSX4');
+                        }
+                        gtmEvents.forEach(function(ev) { window.addEventListener(ev, loadGTM, { once: true, passive: true }); });
+                        function armGTMFallback() {
+                            setTimeout(function() {
+                                if (window.requestIdleCallback) { window.requestIdleCallback(loadGTM, { timeout: 2000 }); }
+                                else { loadGTM(); }
+                            }, 5000);
                         }
                         if (document.readyState === 'complete') {
-                            loadGTM();
+                            armGTMFallback();
                         } else {
-                            window.addEventListener('load', loadGTM);
+                            window.addEventListener('load', armGTMFallback);
                         }
                         `,
                     }}

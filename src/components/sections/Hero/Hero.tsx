@@ -22,6 +22,15 @@ const HERO_SLIDES: { name: string; href: string; photo: HeroPhoto }[] = [
 export function Hero() {
     return (
         <section id="home" className="relative w-full min-h-[100dvh] pt-24 pb-32 sm:pt-36 sm:pb-44 flex items-center overflow-hidden bg-stone-900">
+            {/* Precarga de la foto principal (LCP): React la sube al <head> para que empiece a bajar antes que CSS/fuentes */}
+            <link
+                rel="preload"
+                as="image"
+                href="/images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-1200.WEBP"
+                imageSrcSet="/images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-640.WEBP 640w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-750.WEBP 750w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-828.WEBP 828w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-1080.WEBP 1080w, /images/casa-bellevue/nextImageExportOptimizer/bellevue-1-opt-1200.WEBP 1200w"
+                imageSizes="(max-width: 639px) 300vw, 100vw"
+                fetchPriority="high"
+            />
             {/* Fondo: pase de fotos reales con fundido y zoom lento. La primera es la imagen LCP; la segunda se pide tras la carga */}
             <div className="absolute inset-0 z-0">
                 {HERO_SLIDES.map((slide, i) => (
@@ -37,18 +46,23 @@ export function Hero() {
                 <div className="hero-fade absolute inset-x-0 bottom-0 h-32 sm:h-48" aria-hidden="true" />
             </div>
 
-            {/* Rótulo discreto con la finca que se está mostrando (por encima del difuminado) */}
+            {/* Rótulo discreto: un solo enlace (a las fincas) cuyo nombre cambia con la foto mediante opacidad */}
             <div className="absolute inset-x-0 z-20 bottom-24 sm:bottom-36">
-                <Container className="relative">
-                    {HERO_SLIDES.map((slide, i) => (
-                        <Link
-                            key={slide.href}
-                            href={slide.href}
-                            className={`hero-slide hero-slide-${i + 1} absolute bottom-0 whitespace-nowrap py-3 text-xs uppercase tracking-widest text-white/80 hover:text-gold transition-colors`}
-                        >
-                            {slide.name} · Villeta →
-                        </Link>
-                    ))}
+                <Container>
+                    <Link
+                        href="#featured-property"
+                        aria-label="Ver las fincas administradas: Casa Bellevue y Casa Bambú"
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap py-3 text-xs uppercase tracking-widest text-white/80 hover:text-gold transition-colors"
+                    >
+                        <span className="inline-grid" aria-hidden="true">
+                            {HERO_SLIDES.map((slide, i) => (
+                                <span key={slide.href} className={`hero-slide hero-slide-${i + 1} col-start-1 row-start-1`}>
+                                    {slide.name}
+                                </span>
+                            ))}
+                        </span>
+                        <span aria-hidden="true">· Villeta →</span>
+                    </Link>
                 </Container>
             </div>
 

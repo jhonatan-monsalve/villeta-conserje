@@ -125,7 +125,7 @@ export function Header() {
                     {/* ── Actions ── */}
                     <div className="flex items-center gap-3">
                         {/* CTA principal — desktop */}
-                        <Link href="/valoracion" className="hidden lg:block" onClick={() => handleLinkClick("valoracion")}>
+                        <Link href="/valoracion" className="hidden lg:block" onClick={() => handleLinkClick("valoracion")} aria-label="Solicitar valoración gratuita en la página de valoración">
                             <span className="group inline-flex items-center gap-2 whitespace-nowrap font-sans text-[11px] font-bold uppercase tracking-[0.14em] bg-gold text-primary-dark pl-5 pr-4 py-2.5 rounded-full hover:bg-gold-light transition-all duration-300 shadow-md shadow-gold/20 hover:shadow-lg hover:-translate-y-px active:scale-[0.97]">
                                 {/* Texto completo en pantallas anchas; corto en tablet para que el menú no se desborde */}
                                 <span className="hidden xl:inline">Solicitar valoración gratuita</span>
@@ -185,6 +185,7 @@ export function Header() {
                         <div className="h-px bg-zinc-100 my-2" />
                         <Link
                             href="/valoracion"
+                            aria-label="Solicitar valoración gratuita en la página de valoración"
                             onClick={() => setIsMenuOpen(false)}
                             className="flex items-center justify-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.14em] bg-gold text-primary-dark px-6 py-3.5 rounded-xl hover:bg-gold-light transition-all duration-300 shadow-md mx-1 active:scale-[0.97]"
                         >

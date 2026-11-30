@@ -33,16 +33,26 @@ function fallbackSrc(path: string) {
 export function HeroPicture({ photo, priority = false, deferred = false }: { photo: HeroPhoto; priority?: boolean; deferred?: boolean }) {
     const [ready, setReady] = useState(!deferred);
 
+    // Foto diferida: se pide en la primera interacción (scroll/toque/tecla) o 6 s después de cargar la página,
+    // para no competir en la red con la foto principal (LCP) en conexiones lentas.
     useEffect(() => {
         if (!deferred) return;
-        const whenIdle = (cb: () => void) => {
-            if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(cb, { timeout: 3000 });
-            else setTimeout(cb, 1000);
+        const events = ["scroll", "pointerdown", "touchstart", "keydown"] as const;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const go = () => {
+            setReady(true);
+            events.forEach((ev) => window.removeEventListener(ev, go));
+            if (timer) clearTimeout(timer);
         };
-        const start = () => whenIdle(() => setReady(true));
-        if (document.readyState === "complete") start();
-        else window.addEventListener("load", start, { once: true });
-        return () => window.removeEventListener("load", start);
+        const armTimer = () => { timer = setTimeout(go, 6000); };
+        events.forEach((ev) => window.addEventListener(ev, go, { once: true, passive: true }));
+        if (document.readyState === "complete") armTimer();
+        else window.addEventListener("load", armTimer, { once: true });
+        return () => {
+            events.forEach((ev) => window.removeEventListener(ev, go));
+            window.removeEventListener("load", armTimer);
+            if (timer) clearTimeout(timer);
+        };
     }, [deferred]);
 
     if (!ready) return null;
@@ -60,6 +70,8 @@ export function HeroPicture({ photo, priority = false, deferred = false }: { pho
                 loading={priority ? "eager" : "lazy"}
                 fetchPriority={priority ? "high" : "low"}
                 decoding="async"
+                // Cuando la foto diferida está lista, arranca el ciclo de fundido (ver .hero-ready en globals.css)
+                onLoad={deferred ? (e) => e.currentTarget.closest("#home")?.classList.add("hero-ready") : undefined}
             />
         </picture>
     );
