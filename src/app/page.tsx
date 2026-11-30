@@ -2,7 +2,6 @@ import dynamic from 'next/dynamic';
 import { Hero } from "@/components/sections/Hero/Hero";
 
 import { ScrollReveal } from "@/components/ui/animations/ScrollReveal";
-import { Problem } from "@/components/sections/Problem/Problem";
 import { Solution } from "@/components/sections/Solution/Solution";
 import { Comparison } from "@/components/sections/Comparison/Comparison";
 import { FeaturedProperty } from "@/components/sections/FeaturedProperty/FeaturedProperty";
@@ -51,9 +50,8 @@ export default function Home() {
         <div className="min-h-screen bg-background">
             <Hero />
 
-            {/* Aparición suave solo en 3 secciones clave (método, propiedades, reseñas); el resto se lee sin esperar */}
-            <Problem />
-
+            {/* Aparición suave solo en 3 secciones clave (método, propiedades, reseñas); el resto se lee sin esperar.
+                "Problema" ahora va dentro de Solution (del problema a la solución) */}
             <ScrollReveal>
                 <Solution />
             </ScrollReveal>

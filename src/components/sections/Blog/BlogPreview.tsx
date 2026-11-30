@@ -29,8 +29,9 @@ export function BlogPreview() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {posts.map((post) => (
                         <article key={post.slug} className="group bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-border dark:border-white/5">
-                            <Link href={`/blog/${post.slug}`} className="flex flex-col sm:flex-row h-full">
-                                <div className="sm:w-2/5 relative h-48 sm:h-auto overflow-hidden">
+                            {/* Móvil: tarjeta horizontal compacta (imagen a la izquierda, sin extracto) */}
+                            <Link href={`/blog/${post.slug}`} className="flex flex-row h-full">
+                                <div className="w-1/3 sm:w-2/5 relative min-h-36 sm:h-auto overflow-hidden">
                                     <ExportedImage
                                         src={post.image}
                                         alt={post.title}
@@ -46,7 +47,7 @@ export function BlogPreview() {
                                     </div>
                                 </div>
 
-                                <div className="sm:w-3/5 p-6 flex flex-col justify-between">
+                                <div className="w-2/3 sm:w-3/5 p-4 sm:p-6 flex flex-col justify-between">
                                     <div>
                                         <div className="flex items-center gap-2 text-xs text-text-sub font-bold uppercase tracking-tighter mb-3">
                                             <span>{post.date}</span>
@@ -58,7 +59,7 @@ export function BlogPreview() {
                                             {post.title}
                                         </h3>
 
-                                        <p className="text-sm text-text-sub dark:text-gray-400 line-clamp-2 leading-relaxed">
+                                        <p className="hidden sm:block text-sm text-text-sub dark:text-gray-400 line-clamp-2 leading-relaxed">
                                             {post.excerpt}
                                         </p>
                                     </div>

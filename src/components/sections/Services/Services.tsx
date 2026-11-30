@@ -53,18 +53,32 @@ export function Services() {
                         </a>
                     </div>
 
-                    <div className="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
                         {SERVICES.map((service, index) => (
-                            <Card key={index} className="hover:border-primary/50 transition-colors group">
-                                <div className="w-12 h-12 bg-surface-light dark:bg-zinc-800 rounded-lg flex items-center justify-center text-text-main dark:text-white shadow-sm mb-4 group-hover:text-primary transition-colors">
-                                    <service.icon className="text-2xl" />
+                            // Móvil: formato compacto (icono en línea + título; el detalle se despliega con "Ver más")
+                            <Card key={index} className="hover:border-primary/50 transition-colors group p-0 sm:p-6">
+                                <details className="sm:hidden group/svc">
+                                    <summary className="flex items-center gap-3 p-4 list-none cursor-pointer">
+                                        <span className="w-10 h-10 bg-surface-light dark:bg-zinc-800 rounded-lg flex items-center justify-center text-primary shrink-0" aria-hidden="true">
+                                            <service.icon className="text-xl" />
+                                        </span>
+                                        <span className="flex-1 text-base font-bold text-text-main dark:text-white">{service.title}</span>
+                                        <span className="text-xs font-semibold text-primary group-open/svc:hidden">Ver más</span>
+                                        <span className="text-xs font-semibold text-primary hidden group-open/svc:inline">Ver menos</span>
+                                    </summary>
+                                    <p className="px-4 pb-4 -mt-1 text-sm text-text-sub dark:text-gray-400">{service.description}</p>
+                                </details>
+                                <div className="hidden sm:block">
+                                    <div className="w-12 h-12 bg-surface-light dark:bg-zinc-800 rounded-lg flex items-center justify-center text-text-main dark:text-white shadow-sm mb-4 group-hover:text-primary transition-colors">
+                                        <service.icon className="text-2xl" />
+                                    </div>
+                                    <h3 className="text-lg font-bold text-text-main dark:text-white mb-2">
+                                        {service.title}
+                                    </h3>
+                                    <p className="text-sm text-text-sub dark:text-gray-400">
+                                        {service.description}
+                                    </p>
                                 </div>
-                                <h3 className="text-lg font-bold text-text-main dark:text-white mb-2">
-                                    {service.title}
-                                </h3>
-                                <p className="text-sm text-text-sub dark:text-gray-400">
-                                    {service.description}
-                                </p>
                             </Card>
                         ))}
 

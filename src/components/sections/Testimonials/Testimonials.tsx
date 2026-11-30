@@ -22,13 +22,21 @@ export function Testimonials() {
                     No gestionamos volumen, gestionamos excelencia. Descubre por qué somos Superanfitriones preferidos en Villeta.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                {/* Móvil: carrusel deslizable nativo (scroll horizontal con imán, sigue al dedo 1:1); escritorio: 3 columnas */}
+                <div
+                    className="-mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0 mt-8 md:mt-12 [scrollbar-width:none]"
+                    role="region"
+                    aria-label="Reseñas de huéspedes (desliza para ver más)"
+                >
                     {reviews.map((testimonial) => (
-                        <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+                        <div key={testimonial.id} className="snap-start shrink-0 w-5/6 md:w-auto">
+                            <TestimonialCard testimonial={testimonial} />
+                        </div>
                     ))}
                 </div>
+                <p className="md:hidden text-center text-xs text-text-sub mt-3" aria-hidden="true">Desliza para ver más reseñas →</p>
 
-                <div className="mt-16 text-center">
+                <div className="mt-10 md:mt-16 text-center">
                     {/* Botón dorado de marca; texto verde oscuro para buen contraste sobre el dorado. Responde al instante al pulsar */}
                     <a
                         href="#valoracion"
@@ -50,7 +58,7 @@ function TestimonialCard({ testimonial }: { testimonial: ReviewItem }) {
             className="h-full"
             onMouseLeave={() => setIsExpanded(false)}
         >
-            <Card className={`flex flex-col h-full relative p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg ${isExpanded ? 'h-auto z-10' : ''}`}>
+            <Card className={`flex flex-col h-full relative p-6 md:p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg ${isExpanded ? 'h-auto z-10' : ''}`}>
                 <span className="text-4xl text-primary/10 absolute top-6 right-6 font-serif">"</span>
 
                 {/* Info del Autor en la parte superior */}
