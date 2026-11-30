@@ -29,12 +29,12 @@ export function Testimonials() {
                 </div>
 
                 <div className="mt-16 text-center">
-                    {/* Sin latido en bucle: el botón destaca por color y tamaño; responde al instante al pulsar */}
+                    {/* Botón dorado de marca; texto verde oscuro para buen contraste sobre el dorado. Responde al instante al pulsar */}
                     <a
                         href="#valoracion"
-                        className="inline-block bg-[#2C5F4F] hover:bg-[#10221a] text-white px-10 py-5 rounded-lg shadow-2xl transition-all duration-200 ease-out font-bold text-lg hover:-translate-y-0.5 active:scale-[0.97] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                        className="inline-block bg-gold hover:bg-gold-light text-primary-dark px-10 py-5 rounded-lg shadow-2xl shadow-gold/30 transition-all duration-200 ease-out font-bold text-lg hover:-translate-y-0.5 active:scale-[0.97] active:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                     >
-                        Quiero que mi propiedad sea la próxima de 5 estrellas
+                        Solicitar valoración gratuita
                     </a>
                 </div>
             </Container>
