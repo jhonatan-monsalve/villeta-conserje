@@ -9,7 +9,7 @@ import { EmailOff } from "@/components/ui/EmailOff";
 
 export function Footer() {
     return (
-        <footer className="bg-gradient-to-b from-surface-light to-white border-t border-zinc-200/60 pt-20 pb-8 text-[#1B4D3E]" style={{ colorScheme: 'light' }}>
+        <footer className="bg-gradient-to-b from-surface-light to-white border-t border-zinc-200/60 pt-20 pb-8 text-primary" style={{ colorScheme: 'light' }}>
             <Container>
                 {/* Main Footer Content */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
@@ -25,7 +25,7 @@ export function Footer() {
 
                     {/* Col 2: Navigation - Takes 2 columns */}
                     <div className="lg:col-span-2 flex flex-col gap-5">
-                        <h2 className="font-display text-[#064e3b] text-base font-semibold tracking-wide">Navegación</h2>
+                        <h2 className="font-display text-primary-dark text-base font-semibold tracking-wide">Navegación</h2>
                         <nav className="flex flex-col">
                             <Link href="/" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Inicio</Link>
                             <Link href="/administracion-airbnb-villeta" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Administración Airbnb en Villeta</Link>
@@ -35,7 +35,7 @@ export function Footer() {
                             <Link href="/valoracion" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Valoración</Link>
                             <Link href="/blog" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Blog</Link>
                         </nav>
-                        <h2 className="font-display text-[#064e3b] text-base font-semibold tracking-wide mt-2">Fincas administradas</h2>
+                        <h2 className="font-display text-primary-dark text-base font-semibold tracking-wide mt-2">Fincas administradas</h2>
                         <nav className="flex flex-col" aria-label="Fincas administradas">
                             {SITE_CONFIG.properties.map((p) => (
                                 <Link key={p.slug} href={`/propiedades/${p.slug}`} className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">{p.name}</Link>
@@ -46,7 +46,7 @@ export function Footer() {
 
                     {/* Col 3: Contact & Map - Takes 4 columns */}
                     <div className="lg:col-span-4 flex flex-col gap-5">
-                        <h2 className="font-display text-[#064e3b] text-base font-semibold tracking-wide">Contacto</h2>
+                        <h2 className="font-display text-primary-dark text-base font-semibold tracking-wide">Contacto</h2>
                         <div className="flex flex-col gap-4">
                             <a
                                 href={SITE_CONFIG.contact.support.whatsappLink}
@@ -90,7 +90,7 @@ export function Footer() {
 
                     {/* Col 4: Badge - Takes 3 columns */}
                     <div className="lg:col-span-3 flex flex-col gap-5">
-                        <h2 className="font-display text-[#064e3b] text-base font-semibold tracking-wide">Reconocimientos</h2>
+                        <h2 className="font-display text-primary-dark text-base font-semibold tracking-wide">Reconocimientos</h2>
                         <a
                             href="https://www.airbnb.com.co/users/profile/1470722789148483549?previous_page_name=PdpHomeMarketplace"
                             target="_blank"
@@ -102,7 +102,7 @@ export function Footer() {
                                     <span key={i} className="group-hover:scale-110 transition-transform" style={{ transitionDelay: `${i * 50}ms` }}>★</span>
                                 ))}
                             </div>
-                            <p className="text-xs uppercase tracking-widest text-[#064e3b] font-bold mb-2 group-hover:text-primary transition-colors">
+                            <p className="text-xs uppercase tracking-widest text-primary-dark font-bold mb-2 group-hover:text-primary transition-colors">
                                 Superanfitrión Airbnb
                             </p>
                             <p className="text-xs text-zinc-600 leading-relaxed">

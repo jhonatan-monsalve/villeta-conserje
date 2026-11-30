@@ -98,7 +98,7 @@ export function Calculator() {
                             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
                             <div className="relative z-10 space-y-6">
                                 <div className="text-center">
-                                    <p className="text-sm text-green-100 mb-1">Ingresos Estimados Mensuales</p>
+                                    <p className="text-sm text-surface-light/80 mb-1">Ingresos Estimados Mensuales</p>
                                     <p className="text-4xl font-display font-bold">
                                         {formatCurrency(results.monthlyIncome)}
                                     </p>
@@ -106,7 +106,7 @@ export function Calculator() {
 
                                 <div className="space-y-4 pt-6 border-t border-white/20">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-green-100">Tu Ganancia Neta (85%)</span>
+                                        <span className="text-sm text-surface-light/80">Tu Ganancia Neta (85%)</span>
                                         <span className="font-bold text-xl">{formatCurrency(results.netProfit)}</span>
                                     </div>
                                     <div className="flex justify-between items-center text-sm opacity-80">

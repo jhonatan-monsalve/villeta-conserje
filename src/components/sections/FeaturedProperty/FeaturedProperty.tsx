@@ -392,7 +392,7 @@ export function FeaturedProperty() {
                                             <p className="text-xs text-text-sub font-semibold tracking-wide uppercase mt-0.5">{prop.location}</p>
                                         </div>
                                         <div className="text-right">
-                                            <div className="flex items-center gap-0.5 text-[#C9A961] mb-0.5">
+                                            <div className="flex items-center gap-0.5 text-gold mb-0.5">
                                                 {[...Array(5)].map((_, i) => <HiStar key={i} size={14} className="fill-current" />)}
                                             </div>
                                             <p className="text-xs font-black text-text-main dark:text-gray-300">

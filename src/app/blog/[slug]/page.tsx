@@ -191,7 +191,7 @@ export default async function BlogPostDetail({ params }: Props) {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     data-track-location="blog-cta-bottom"
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 touch-manipulation"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 touch-manipulation"
                                 >
                                     <FaWhatsapp className="text-xl" />
                                     <span>Escribir por WhatsApp</span>

@@ -30,13 +30,13 @@ export function FloatingWhatsApp() {
                 data-track-location="boton-flotante"
             >
                 {/* Desktop/Tablet: Button with text */}
-                <div className="hidden sm:flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-5 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 group">
+                <div className="hidden sm:flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white px-5 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 group">
                     <FaWhatsapp className="text-2xl animate-heartbeat" />
                     <span className="font-bold text-sm tracking-wide">WhatsApp</span>
                 </div>
 
                 {/* Mobile: Just the icon */}
-                <div className="sm:hidden flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl active:scale-90 transition-transform">
+                <div className="sm:hidden flex items-center justify-center w-14 h-14 bg-whatsapp text-white rounded-full shadow-2xl active:scale-90 transition-transform">
                     <FaWhatsapp className="text-3xl animate-heartbeat" />
                 </div>
             </a>

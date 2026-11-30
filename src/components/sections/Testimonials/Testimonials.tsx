@@ -80,7 +80,7 @@ function TestimonialCard({ testimonial }: { testimonial: ReviewItem }) {
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                     <div className="flex text-gold" role="img" aria-label={`Calificación: ${testimonial.rating} estrellas`}>
                         {[...Array(testimonial.rating)].map((_, i) => (
-                            <HiStar key={i} className="text-lg fill-current text-amber-400" />
+                            <HiStar key={i} className="text-lg fill-current text-gold" />
                         ))}
                     </div>
                     {testimonial.meta && (
@@ -112,7 +112,7 @@ function TestimonialCard({ testimonial }: { testimonial: ReviewItem }) {
                             href={testimonial.airbnbUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="ml-auto text-xs font-bold text-[#FF385C] hover:underline flex items-center gap-1.5 transition-colors py-3"
+                            className="ml-auto text-xs font-bold text-airbnb hover:underline flex items-center gap-1.5 transition-colors py-3"
                         >
                             Ver en Airbnb
                             <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="presentation" focusable="false" style={{ display: 'block', fill: 'currentcolor', height: '11px', width: '11px' }}><path d="m26.71 10.21 1.06 1.06a1 1 0 0 1 0 1.41l-14.85 14.86a3 3 0 0 1 -2.13.88l-6.52.01a1 1 0 0 1 -1.01-1.02l.02-6.5a3 3 0 0 1 .88-2.12l14.85-14.86a1 1 0 0 1 1.41 0l1.06 1.06a1 1 0 0 1 0 1.41l-12.33 12.33a1 1 0 0 0 0 1.41l1.41 1.41a1 1 0 0 0 1.41 0l12.33-12.33a1 1 0 0 1 2.31 -.01zm-13.44 6.31 4.24 4.24 8.49-8.49-4.24-4.24z"></path></svg>

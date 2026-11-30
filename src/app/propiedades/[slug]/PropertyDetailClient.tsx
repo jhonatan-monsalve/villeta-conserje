@@ -91,7 +91,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
                     <div className="flex items-center gap-4 bg-white dark:bg-zinc-900 p-4 rounded-xl border border-primary/20 shadow-md">
                         <div className="text-right">
-                            <div className="flex items-center gap-1 text-[#C9A961]">
+                            <div className="flex items-center gap-1 text-gold">
                                 {[...Array(5)].map((_, i) => (
                                     <HiStar key={i} className="fill-current text-lg" />
                                 ))}
@@ -215,7 +215,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                                     rel="noopener noreferrer"
                                     className="block"
                                 >
-                                    <Button variant="secondary" fullWidth className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 text-base shadow-lg gap-2">
+                                    <Button variant="secondary" fullWidth className="bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-4 text-base shadow-lg gap-2">
                                         Reservar por WhatsApp <HiArrowRight className="text-lg" />
                                     </Button>
                                 </a>

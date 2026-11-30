@@ -246,9 +246,9 @@ export default function AdministracionAirbnbVilletaPage() {
                             </div>
                         </div>
                         <div className="bg-primary rounded-2xl p-10 text-white text-center shadow-2xl">
-                            <p className="text-sm text-green-100 mb-2 uppercase tracking-wider font-semibold">Ingresos promedio mensual</p>
+                            <p className="text-sm text-surface-light/80 mb-2 uppercase tracking-wider font-semibold">Ingresos promedio mensual</p>
                             <p className="text-5xl font-display font-bold mb-4">$8M - $15M</p>
-                            <p className="text-green-100 text-sm mb-6 leading-relaxed">
+                            <p className="text-surface-light/80 text-sm mb-6 leading-relaxed">
                                 Las propiedades que gestionamos en Villeta generan ingresos constantes con una ocupación promedio del 85%.
                             </p>
                             <a href="#contacto">
@@ -393,7 +393,7 @@ export default function AdministracionAirbnbVilletaPage() {
                         <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
                             Empieza Hoy
                         </h2>
-                        <p className="text-green-100 text-lg mb-8 leading-relaxed">
+                        <p className="text-surface-light/80 text-lg mb-8 leading-relaxed">
                             Convierte tu propiedad en una fuente de ingresos constante con nuestro servicio
                             de administración de Airbnb en Villeta Cundinamarca.
                         </p>
@@ -404,7 +404,7 @@ export default function AdministracionAirbnbVilletaPage() {
                                 rel="noopener noreferrer"
                             >
                                 <button className="w-full sm:w-auto px-10 py-5 bg-white text-primary font-bold rounded-lg shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3 text-lg">
-                                    <FaWhatsapp className="text-2xl text-[#25D366]" />
+                                    <FaWhatsapp className="text-2xl text-whatsapp" />
                                     Escríbenos por WhatsApp
                                 </button>
                             </a>

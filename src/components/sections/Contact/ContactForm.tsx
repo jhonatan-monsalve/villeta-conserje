@@ -282,7 +282,7 @@ export function ContactForm() {
                                 (hasAttemptedSubmit && !isFormComplete)
                                     ? "bg-white text-primary border-2 border-primary hover:bg-white cursor-not-allowed"
                                     : "bg-gold text-primary-dark border-2 border-transparent hover:bg-gold-light shadow-lg shadow-gold/20",
-                                status === 'success' ? 'bg-green-600 hover:bg-green-700' : ''
+                                status === 'success' ? 'bg-primary hover:bg-primary-dark text-white' : ''
                             )}
                         >
                             <span className="relative z-10 flex items-center justify-center gap-2 font-bold uppercase tracking-wide">
@@ -311,12 +311,12 @@ export function ContactForm() {
                         <div className="text-center">
                             {modalMode === "whatsapp" ? (
                                 <>
-                                    <div className="w-20 h-20 bg-emerald-100 text-[#25D366] rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                                    <div className="w-20 h-20 bg-whatsapp/10 text-whatsapp rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
                                         <FaWhatsapp size={48} />
                                     </div>
 
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-3">
-                                        <FaWhatsapp className="text-emerald-600 text-sm" /> Conexión Directa Prioritaria
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-whatsapp/10 text-primary-dark mb-3">
+                                        <FaWhatsapp className="text-whatsapp text-sm" /> Conexión Directa Prioritaria
                                     </span>
 
                                     <h3 className="text-2xl font-display font-bold text-gray-900 mb-3 px-2">
@@ -352,7 +352,7 @@ export function ContactForm() {
                                         <Button
                                             fullWidth
                                             onClick={handleWhatsAppRedirect}
-                                            className="gap-2 bg-[#25D366] hover:bg-[#20bd5a] border-none text-white font-bold py-3.5 shadow-lg shadow-emerald-600/25 transition-all transform active:scale-95"
+                                            className="gap-2 bg-whatsapp hover:bg-whatsapp-dark border-none text-white font-bold py-3.5 shadow-lg shadow-whatsapp/25 transition-all transform active:scale-95"
                                         >
                                             <FaWhatsapp className="text-xl" /> Enviar Solicitud por WhatsApp
                                         </Button>
@@ -369,7 +369,7 @@ export function ContactForm() {
                                 </>
                             ) : (
                                 <>
-                                    <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <div className="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
                                         <MdCheckCircle size={48} />
                                     </div>
 
@@ -390,7 +390,7 @@ export function ContactForm() {
                                     </div>
 
                                     <div className="mt-8 space-y-3">
-                                        <Button fullWidth onClick={handleWhatsAppRedirect} className="gap-2 bg-green-600 hover:bg-green-700 border-none text-white">
+                                        <Button fullWidth onClick={handleWhatsAppRedirect} className="gap-2 bg-whatsapp hover:bg-whatsapp-dark border-none text-white">
                                             <FaWhatsapp className="text-lg" /> Hablar por WhatsApp Ahora
                                         </Button>
                                         <button

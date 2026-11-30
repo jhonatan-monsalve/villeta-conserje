@@ -64,7 +64,7 @@ export function Hero() {
                     </h1>
 
                     <p
-                        className="text-4xl sm:text-6xl lg:text-7xl font-display font-medium text-[#F5F5F5] leading-[1.1] tracking-tight mb-8"
+                        className="text-4xl sm:text-6xl lg:text-7xl font-display font-medium text-text-light leading-[1.1] tracking-tight mb-8"
                         style={{ textShadow: "0 2px 24px rgba(0,0,0,0.45)" }}
                     >
                         ¿Cuánto Dinero Está Perdiendo <br />
