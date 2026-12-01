@@ -126,12 +126,12 @@ export function Footer() {
                     </div>
 
                     <a
-                        href="https://techdetodos.com"
+                        href="https://pivorstudio.es/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs opacity-40 hover:opacity-80 hover:text-primary transition-all uppercase tracking-[0.3em] font-black"
                     >
-                        Desarrollado por Tech de Todos
+                        Desarrollado por Pivor Studio
                     </a>
                 </div>
             </Container>

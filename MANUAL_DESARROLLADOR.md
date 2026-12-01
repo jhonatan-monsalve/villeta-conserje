@@ -54,5 +54,5 @@ El flujo de despliegue automático está en `.github/workflows/deploy.yml`.
 - **Heartbeat Button**: Animación personalizada vía `styled-jsx` para el botón de llamada a la acción en testimonios.
 
 ---
-**Mantenimiento**: Tech de Todos
-**Contacto**: [techdetodos.com](https://techdetodos.com)
+**Mantenimiento**: Pivor Studio
+**Contacto**: [pivorstudio.es](https://pivorstudio.es/)
