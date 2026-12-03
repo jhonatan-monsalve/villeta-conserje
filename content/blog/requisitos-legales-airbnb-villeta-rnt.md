@@ -1,8 +1,8 @@
 ---
 slug: "requisitos-legales-airbnb-villeta-rnt"
 title: "Requisitos Legales para Alquilar tu Finca en Airbnb en Villeta: RNT, TRA, SIRE y FONTUR (Guía 2026)"
-seoTitle: "Requisitos para Alquilar tu Finca en Airbnb (RNT)"
-excerpt: "Qué exige la ley colombiana para alquilar una finca en Airbnb: Registro Nacional de Turismo (RNT), Tarjeta de Registro de Alojamiento, reporte SIRE a Migración Colombia, contribución a FONTUR y propiedad horizontal. Con fuentes oficiales."
+seoTitle: "RNT para Airbnb en Colombia: requisitos legales 2026"
+excerpt: "¿Vas a rentar tu casa o finca en Airbnb en Colombia? Te explicamos el RNT, la TRA, el SIRE, FONTUR y la propiedad horizontal, con fuentes oficiales."
 date: "2026-10-12"
 updated: "2026-11-10"
 image: "images/blog/blog-requisitos-legales-rnt.jpg"
