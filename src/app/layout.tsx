@@ -114,7 +114,6 @@ export default function RootLayout({
         <html lang="es-CO" className={`${playfair.variable} ${montserrat.variable}`}>
             <head>
                 {/* Preconnect to external domains for faster resource loading */}
-                <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
                 <link rel="dns-prefetch" href="https://www.google-analytics.com" />
                 <meta name="msvalidate.01" content="5DB77B5F50340A1EF50C3598226E9E94" />
 
@@ -138,9 +137,10 @@ export default function RootLayout({
                     />
                 </noscript>
 
-                {/* 
-                  Google Tag Manager: Optimizado para no bloquear el renderizado inicial.
-                  Se carga después de la interacción del usuario para mejorar LCP y FCP.
+                {/*
+                  Google Tag Manager (GTM-5HFRPSX4) lo inyecta Cloudflare Google tag gateway
+                  en primera parte desde /utxm/. Aquí NO se carga gtm.js para no descargarlo dos veces;
+                  solo se inicializa dataLayer y Consent Mode.
                 */}
                 {/*
                   Google Consent Mode v2: en Europa (EEE, Reino Unido y Suiza) las cookies quedan
@@ -157,23 +157,6 @@ export default function RootLayout({
                         gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
                         gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
                         try{var c=localStorage.getItem('cookie-consent');var g=c==='accepted'?'granted':(c==='rejected'?'denied':null);if(g){gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});}}catch(e){}
-                        function loadGTM() {
-                            var whenIdle = window.requestIdleCallback
-                                ? function(cb) { window.requestIdleCallback(cb, { timeout: 3000 }); }
-                                : function(cb) { setTimeout(cb, 1000); };
-                            whenIdle(function() {
-                                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                                })(window,document,'script','dataLayer','GTM-5HFRPSX4');
-                            });
-                        }
-                        if (document.readyState === 'complete') {
-                            loadGTM();
-                        } else {
-                            window.addEventListener('load', loadGTM);
-                        }
                         `,
                     }}
                 />
