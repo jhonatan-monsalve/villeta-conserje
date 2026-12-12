@@ -9,7 +9,7 @@ import { EmailOff } from "@/components/ui/EmailOff";
 
 export function Footer() {
     return (
-        <footer className="bg-gradient-to-b from-surface-light to-white border-t border-zinc-200/60 pt-20 pb-8 text-primary" style={{ colorScheme: 'light' }}>
+        <footer className="bg-gradient-to-b from-surface-light to-white border-t border-zinc-200/60 pt-20 pb-24 md:pb-8 text-primary" style={{ colorScheme: 'light' }}>
             <Container>
                 {/* Main Footer Content */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
