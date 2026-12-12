@@ -107,7 +107,7 @@ export function Header() {
                                     className={`relative px-2.5 xl:px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.12em] font-bold transition-all duration-300 ${
                                         isActive
                                             ? "text-primary bg-primary/10"
-                                            : "text-zinc-500 hover:text-primary hover:bg-primary/5"
+                                            : "text-text-sub hover:text-primary hover:bg-primary/5" /* gris carbón: ≥5:1 también con la cabecera translúcida sobre fotos oscuras */
                                     }`}
                                 >
                                     {link.label}
