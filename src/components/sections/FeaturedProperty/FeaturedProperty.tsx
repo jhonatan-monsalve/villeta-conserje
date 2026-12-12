@@ -27,6 +27,22 @@ function swipeDirection(offsetX: number, velocityX: number, width: number): -1 |
     return 0;
 }
 
+/**
+ * Fotos de las tarjetas (~330 px en escritorio): srcset limitado a 828 px. Si incluyera 1080/1200, Chrome
+ * reutilizaría la foto grande ya descargada por el Hero (misma URL) y la mostraría a 323 px.
+ */
+const CARD_WIDTHS = [256, 384, 640, 750, 828];
+
+function cardSrc(src: string, width: number) {
+    const slash = src.lastIndexOf("/");
+    const name = src.slice(slash + 1).replace(/\.[^.]+$/, "");
+    return `${src.slice(0, slash)}/nextImageExportOptimizer/${name}-opt-${width}.WEBP`;
+}
+
+function cardSrcSet(src: string) {
+    return CARD_WIDTHS.map((w) => `${cardSrc(src, w)} ${w}w`).join(", ");
+}
+
 // Arrastre horizontal 1:1 con el dedo y vuelta al centro con resorte sin rebote (críticamente amortiguado)
 const SWIPE_DRAG_PROPS = {
     drag: "x" as const,
@@ -269,13 +285,15 @@ function PropertyCardCarousel({ images, propertyName, onOpenLightbox }: Property
                             idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                         }`}
                     >
-                        <ExportedImage
-                            src={img}
-                            alt={`${propertyName} Foto ${idx + 1}`}
-                            fill
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={cardSrc(img, 640)}
+                            srcSet={cardSrcSet(img)}
                             sizes="(min-width: 1280px) 330px, (min-width: 1024px) 24vw, (min-width: 768px) 82vw, calc(100vw - 120px)"
-                            className="object-cover group-hover/carousel:scale-105 transition-transform duration-700 ease-out"
+                            alt={`${propertyName} Foto ${idx + 1}`}
+                            className="absolute inset-0 h-full w-full object-cover group-hover/carousel:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
+                            decoding="async"
                             draggable={false}
                         />
                     </div>
