@@ -80,7 +80,7 @@ export function Solution() {
                                         {step.title}
                                     </h3>
                                     {step.badge && (
-                                        <span className="text-xs bg-gold text-white px-2 py-0.5 rounded-full -translate-y-2">{step.badge}</span>
+                                        <span className="text-xs bg-gold text-primary-dark px-2 py-0.5 rounded-full -translate-y-2">{step.badge}</span>
                                     )}
                                 </div>
                                 <ul className="clear-left lg:clear-none space-y-2 lg:space-y-3 text-sm text-text-sub dark:text-gray-400 mt-3 lg:mt-4">

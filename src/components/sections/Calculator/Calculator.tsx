@@ -122,7 +122,7 @@ export function Calculator() {
                                         </Button>
                                     </a>
                                 </div>
-                                <p className="text-xs text-center text-white/60 mt-2">*Estimación basada en ocupación del 65% y tarifa promedio de mercado.</p>
+                                <p className="text-xs text-center text-white/85 mt-2">*Estimación basada en ocupación del 65% y tarifa promedio de mercado.</p>
                             </div>
                         </div>
                     </div>

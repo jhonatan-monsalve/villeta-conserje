@@ -18,7 +18,7 @@ export function Footer() {
                         <Link href="/" className="inline-block transition-transform hover:scale-105 w-fit">
                             <Logo className="h-24 w-auto !filter-none" />
                         </Link>
-                        <p className="text-sm leading-relaxed opacity-75 max-w-xs font-light">
+                        <p className="text-sm leading-relaxed opacity-90 max-w-xs font-light">
                             Elevamos el estándar de hospitalidad en Villeta. Gestión profesional de fincas enfocada en la excelencia y rentabilidad en Airbnb.
                         </p>
                     </div>
@@ -67,7 +67,7 @@ export function Footer() {
                                     <span className="font-medium break-all">{SITE_CONFIG.contact.support.email}</span>
                                 </a>
                             </EmailOff>
-                            <div className="flex items-start gap-3 opacity-75 text-sm">
+                            <div className="flex items-start gap-3 opacity-90 text-sm">
                                 <HiOutlineLocationMarker className="text-xl text-gold mt-0.5 flex-shrink-0" />
                                 <span className="font-medium">Villeta, Cundinamarca</span>
                             </div>
@@ -114,13 +114,13 @@ export function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="pt-8 border-t border-zinc-200/60 flex flex-col md:flex-row justify-between items-center gap-6 md:pr-24">
-                    <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6 text-xs uppercase tracking-wider font-semibold opacity-70">
+                    <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6 text-xs uppercase tracking-wider font-semibold opacity-90">
                         <p>© {new Date().getFullYear()} {SITE_CONFIG.name}</p>
                         <div className="flex gap-4 text-xs">
                             <Link href="/login" className="py-3 hover:text-primary hover:opacity-100 transition-all">Acceso Propietarios</Link>
-                            <span className="opacity-30">•</span>
+                            <span className="opacity-30" aria-hidden="true">•</span>
                             <Link href="/privacidad" className="py-3 hover:text-primary hover:opacity-100 transition-all">Privacidad</Link>
-                            <span className="opacity-30">•</span>
+                            <span className="opacity-30" aria-hidden="true">•</span>
                             <Link href="/terminos" className="py-3 hover:text-primary hover:opacity-100 transition-all">Términos</Link>
                         </div>
                     </div>
@@ -129,7 +129,7 @@ export function Footer() {
                         href="https://pivorstudio.es/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs opacity-40 hover:opacity-80 hover:text-primary transition-all uppercase tracking-[0.3em] font-black"
+                        className="text-xs opacity-90 hover:opacity-100 hover:text-primary transition-all uppercase tracking-[0.3em] font-black"
                     >
                         Desarrollado por Pivor Studio
                     </a>
