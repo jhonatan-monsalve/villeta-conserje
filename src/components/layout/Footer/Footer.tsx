@@ -80,20 +80,6 @@ export function Footer() {
                                 <FaMapMarkedAlt className="text-gold group-hover:scale-110 transition-transform" size={18} />
                                 <span className="font-medium underline underline-offset-4 decoration-gold/50">Ver en Google Maps</span>
                             </a>
-
-                            {/* Map */}
-                            <div className="w-full mt-3 rounded-xl overflow-hidden border border-zinc-200 shadow-md hover:shadow-lg transition-shadow">
-                                <iframe
-                                    src="https://maps.google.com/maps?q=5.03833,-74.4723286&z=14&output=embed"
-                                    width="100%"
-                                    height="160"
-                                    style={{ border: 0 }}
-                                    allowFullScreen
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    title="Mapa de Villeta, Cundinamarca"
-                                ></iframe>
-                            </div>
                         </div>
                     </div>
 
@@ -119,6 +105,20 @@ export function Footer() {
                             </p>
                         </a>
                     </div>
+                </div>
+
+                {/* Map: a todo el ancho para que Google muestre la tarjeta de la ficha */}
+                <div className="w-full mb-16 rounded-xl overflow-hidden border border-zinc-200 shadow-md hover:shadow-lg transition-shadow">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15900!2d-74.47232855!3d5.0383299500000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x238178385c0faa89%3A0x2d6cb1f424964b7d!2sVilleta%20Conserje!5e0!3m2!1ses!2sco!4v1797192400916!5m2!1ses!2sco"
+                        width="100%"
+                        height="320"
+                        style={{ border: 0 }}
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title="Villeta Conserje en Google Maps"
+                    ></iframe>
                 </div>
 
                 {/* Bottom Bar */}
