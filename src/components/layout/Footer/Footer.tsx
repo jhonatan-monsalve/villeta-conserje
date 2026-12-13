@@ -119,7 +119,7 @@ export function Footer() {
                                 Reseñas en Google
                             </p>
                             <p className="text-xs text-zinc-600 leading-relaxed mb-3">
-                                ¿Te hospedaste en una de nuestras fincas o confiaste en nosotros tu propiedad? Cuéntanos cómo te fue.
+                                ¿Te hospedaste en una de nuestras fincas o trabajaste con nosotros? Cuéntanos cómo te fue.
                             </p>
                             <span className="text-xs font-semibold text-primary-dark underline underline-offset-4 decoration-gold/50 group-hover:text-primary transition-colors">
                                 Déjanos tu reseña →
