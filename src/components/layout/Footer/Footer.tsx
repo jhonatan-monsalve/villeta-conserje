@@ -40,7 +40,6 @@ export function Footer() {
                             {SITE_CONFIG.properties.map((p) => (
                                 <Link key={p.slug} href={`/propiedades/${p.slug}`} className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">{p.name}</Link>
                             ))}
-                            <Link href="/blog/requisitos-legales-airbnb-villeta-rnt" className="text-sm py-2.5 hover:text-primary transition-colors hover:translate-x-1 duration-200 w-fit">Requisitos legales (RNT)</Link>
                         </nav>
                     </div>
 
