@@ -103,21 +103,29 @@ export function Footer() {
                                 <DynamicReviewCount /> reseñas verificadas con <DynamicRating fractionDigits={2} />★ de promedio.
                             </p>
                         </a>
-                    </div>
-                </div>
 
-                {/* Map: a todo el ancho para que Google muestre la tarjeta de la ficha */}
-                <div className="w-full mb-16 rounded-xl overflow-hidden border border-zinc-200 shadow-md hover:shadow-lg transition-shadow">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15900!2d-74.47232855!3d5.0383299500000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x238178385c0faa89%3A0x2d6cb1f424964b7d!2sVilleta%20Conserje!5e0!3m2!1ses!2sco!4v1797192400916!5m2!1ses!2sco"
-                        width="100%"
-                        height="320"
-                        style={{ border: 0 }}
-                        allowFullScreen
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title="Villeta Conserje en Google Maps"
-                    ></iframe>
+                        <a
+                            href="https://g.page/r/CX1LliT0sWwtEBM/review"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block p-5 bg-white border border-zinc-200/80 rounded-xl shadow-md hover:shadow-xl hover:border-primary/30 transition-all duration-300 group"
+                        >
+                            <div className="flex items-center gap-1.5 mb-3 text-gold text-lg">
+                                {[...Array(5)].map((_, i) => (
+                                    <span key={i} className="group-hover:scale-110 transition-transform" style={{ transitionDelay: `${i * 50}ms` }}>★</span>
+                                ))}
+                            </div>
+                            <p className="text-xs uppercase tracking-widest text-primary-dark font-bold mb-2 group-hover:text-primary transition-colors">
+                                Reseñas en Google
+                            </p>
+                            <p className="text-xs text-zinc-600 leading-relaxed mb-3">
+                                ¿Trabajaste con nosotros? Tu opinión ayuda a otros propietarios.
+                            </p>
+                            <span className="text-xs font-semibold text-primary-dark underline underline-offset-4 decoration-gold/50 group-hover:text-primary transition-colors">
+                                Déjanos tu reseña →
+                            </span>
+                        </a>
+                    </div>
                 </div>
 
                 {/* Bottom Bar */}

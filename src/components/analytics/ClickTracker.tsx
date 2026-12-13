@@ -32,6 +32,8 @@ export function ClickTracker() {
                 trackEvent("whatsapp_click", params);
             } else if (/airbnb\./i.test(href)) {
                 trackEvent("airbnb_click", { ...params, link_url: href.split("?")[0] });
+            } else if (/g\.page\/r\/.+\/review/i.test(href)) {
+                trackEvent("review_click", params);
             } else if (href.startsWith("tel:")) {
                 trackEvent("phone_click", params);
             } else if (href.startsWith("mailto:") || href.includes("/cdn-cgi/l/email-protection")) {
