@@ -166,7 +166,7 @@ export default function OwnerDashboard() {
                     {/* Contact card */}
                     <div className="bg-[#10221a] rounded-2xl p-5 text-white">
                         <h3 className="font-bold text-sm mb-1">¿Necesitas ayuda?</h3>
-                        <p className="text-white/60 text-xs mb-4">Tu gestor está disponible de lun–sáb 8am–8pm</p>
+                        <p className="text-white/60 text-xs mb-4">Tu gestor está disponible lun–vie 8am–6pm y sáb 8am–4pm</p>
                         <a href={SITE_CONFIG.contact.manager.whatsappLink} target="_blank" className="w-full flex items-center justify-center gap-2 bg-[#C9A961] hover:bg-[#b09355] text-[#10221a] text-xs font-bold py-2.5 rounded-xl transition-all">
                             <FaWhatsapp /> Whatsapp directo
                         </a>
