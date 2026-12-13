@@ -179,10 +179,8 @@ export default function RootLayout({
                             "logo": "https://villetaconserje.com/logotipo.png",
                             "address": {
                                 "@type": "PostalAddress",
-                                "streetAddress": "Villeta",
                                 "addressLocality": "Villeta",
                                 "addressRegion": "Cundinamarca",
-                                "postalCode": "252211",
                                 "addressCountry": "CO"
                             },
                             "hasMap": "https://www.google.com/maps?cid=3273186691335474045",
