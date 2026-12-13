@@ -185,11 +185,6 @@ export default function RootLayout({
                                 "postalCode": "252211",
                                 "addressCountry": "CO"
                             },
-                            "geo": {
-                                "@type": "GeoCoordinates",
-                                "latitude": "5.03833",
-                                "longitude": "-74.4723286"
-                            },
                             "hasMap": "https://www.google.com/maps?cid=3273186691335474045",
                             "openingHoursSpecification": [
                                 {
@@ -206,7 +201,8 @@ export default function RootLayout({
                                 }
                             ],
                             "areaServed": [
-                                { "@type": "City", "name": "Villeta" },
+                                { "@type": "City", "name": "Villeta", "containedInPlace": { "@type": "AdministrativeArea", "name": "Cundinamarca" } },
+                                { "@type": "AdministrativeArea", "name": "Cundinamarca" },
                                 { "@type": "Place", "name": "Vereda Salitre Negro" },
                                 { "@type": "Place", "name": "Vereda Cune" },
                                 { "@type": "Place", "name": "Vereda Maní" },
