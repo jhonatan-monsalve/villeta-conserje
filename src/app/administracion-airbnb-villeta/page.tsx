@@ -100,7 +100,7 @@ const serviceSchema = {
     "@type": "Service",
     name: "Administración de Airbnb en Villeta Cundinamarca",
     provider: {
-        "@type": "LodgingBusiness",
+        "@type": "ProfessionalService",
         name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
     },

@@ -3,7 +3,7 @@ import { SITE_CONFIG } from "@/lib/config/siteConfig";
 import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { HiOutlineLocationMarker } from "react-icons/hi";
-import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
+import { FaWhatsapp, FaEnvelope, FaMapMarkedAlt } from "react-icons/fa";
 import { DynamicReviewCount, DynamicRating } from "@/components/ui/DynamicStats";
 import { EmailOff } from "@/components/ui/EmailOff";
 
@@ -71,11 +71,20 @@ export function Footer() {
                                 <HiOutlineLocationMarker className="text-xl text-gold mt-0.5 flex-shrink-0" />
                                 <span className="font-medium">Villeta, Cundinamarca</span>
                             </div>
+                            <a
+                                href="https://www.google.com/maps?cid=3273186691335474045"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-3 py-2.5 hover:text-primary transition-all group text-sm"
+                            >
+                                <FaMapMarkedAlt className="text-gold group-hover:scale-110 transition-transform" size={18} />
+                                <span className="font-medium underline underline-offset-4 decoration-gold/50">Ver en Google Maps</span>
+                            </a>
 
                             {/* Map */}
                             <div className="w-full mt-3 rounded-xl overflow-hidden border border-zinc-200 shadow-md hover:shadow-lg transition-shadow">
                                 <iframe
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15897.28639739564!2d-74.4862284675535!3d5.051939598273614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e409ba651239257%3A0x5a557850257a4072!2sVilleta%2C%20Cundinamarca!5e0!3m2!1ses!2sco!4v1716380000000!5m2!1ses-419!2sco"
+                                    src="https://maps.google.com/maps?q=5.03833,-74.4723286&z=14&output=embed"
                                     width="100%"
                                     height="160"
                                     style={{ border: 0 }}

@@ -168,7 +168,7 @@ export default function RootLayout({
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify({
                             "@context": "https://schema.org",
-                            "@type": "LodgingBusiness",
+                            "@type": "ProfessionalService",
                             "name": SITE_CONFIG.name,
                             "description": "Gestión integral y profesional de fincas de lujo en Villeta, Cundinamarca para alquiler vacacional en Airbnb. Servicio de Superanfitrión con estándar 5 estrellas.",
                             "url": "https://villetaconserje.com",
@@ -187,9 +187,10 @@ export default function RootLayout({
                             },
                             "geo": {
                                 "@type": "GeoCoordinates",
-                                "latitude": "5.0119",
-                                "longitude": "-74.4716"
+                                "latitude": "5.03833",
+                                "longitude": "-74.4723286"
                             },
+                            "hasMap": "https://www.google.com/maps?cid=3273186691335474045",
                             "openingHoursSpecification": [
                                 {
                                     "@type": "OpeningHoursSpecification",
@@ -228,7 +229,8 @@ export default function RootLayout({
                             },
                             "sameAs": [
                                 SITE_CONFIG.links.airbnb_listing,
-                                "https://www.airbnb.com.co/users/profile/1470722789148483549"
+                                "https://www.airbnb.com.co/users/profile/1470722789148483549",
+                                "https://www.google.com/maps?cid=3273186691335474045"
                             ],
                             "knowsAbout": ["Gestión Airbnb Villeta", "Superanfitrión Colombia", "Alquiler Vacacional Cundinamarca", "Yield Management Fincas"]
                         })
