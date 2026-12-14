@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
 
     const path = `/propiedades/${property.slug}`;
-    const description = getMetaDescription(property.description);
+    const description = property.seoDescription || getMetaDescription(property.description);
 
     return {
         title: property.seoTitle || `${property.name}: ${property.tagline}`,
