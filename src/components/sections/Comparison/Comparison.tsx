@@ -18,7 +18,7 @@ const ROWS = [
         icon: MdSupportAgent,
         label: "Soporte al Cliente",
         traditional: "Horario Oficina 9-5",
-        villeta: "Conserjería 24/7"
+        villeta: "Oficina: L-V 8:00-18:00, sáb 8:00-16:00 · Atención a huéspedes 24/7"
     },
     {
         icon: MdDiamond,
