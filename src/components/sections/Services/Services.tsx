@@ -8,7 +8,7 @@ const SERVICES = [
     {
         icon: MdCalendarMonth,
         title: "Gestión de Reservas",
-        description: "Atención 24/7 a huéspedes (WhatsApp/Airbnb), coordinación de check-in/out, entrega de llaves y bienvenida personalizada."
+        description: "Huéspedes 24/7 por WhatsApp/Airbnb (oficina L–V 8–18, sáb 8–16), coordinación de check-in/out, entrega de llaves y bienvenida personalizada."
     },
     {
         icon: MdCleaningServices,

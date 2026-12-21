@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 const SERVICIOS = [
     { icon: MdCampaign, title: "Publicación y Optimización", desc: "Creamos y optimizamos tu anuncio en Airbnb con fotografía profesional, copywriting de conversión y pricing estratégico." },
     { icon: MdCalendarMonth, title: "Gestión de Reservas", desc: "Administramos tu calendario, confirmamos reservas y filtramos huéspedes para garantizar la mejor experiencia." },
-    { icon: MdAccessTime, title: "Atención al Cliente 24/7", desc: "Respondemos a los huéspedes en minutos, todos los días del año. Tu propiedad nunca está sola." },
+    { icon: MdAccessTime, title: "Atención a Huéspedes 24/7", desc: "Respondemos a los huéspedes por WhatsApp en minutos, todos los días del año. Oficina: L–V 8–18, sáb 8–16." },
     { icon: MdCheckCircle, title: "Check-in y Check-out", desc: "Recibimos y despedimos a cada huésped con un protocolo de bienvenida personalizado y revisión de la propiedad." },
     { icon: MdCleaningServices, title: "Limpieza Profesional", desc: "Protocolo de 47 puntos: sábanas de lujo, desinfección completa, reposición de amenidades antes de cada llegada." },
     { icon: MdEngineering, title: "Mantenimiento General", desc: "Supervisión semanal de jardín, piscina y estado general. Reparaciones urgentes en menos de 24 horas." },
